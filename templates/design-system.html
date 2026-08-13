@@ -1,12 +1,18 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html class="w-mod-js w-mod-ix" translate="no">
 <head>
+
+  <!-- Security Headers (Fallback) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; font-src 'self' data:; img-src 'self' data: https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org; connect-src 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <title>Akrivos Real Estate - Design System</title>
   <meta name="description" content="Living design system and pattern library for Akrivos Real Estate."/>
-  <link href="assets/965cac1a6ff18ae4_eleniakrivosrealestate.8c6ff64.css" rel="stylesheet" type="text/css"/>
-  <link href="assets/3c23dbf62c0fbbf2_63e53d62e031477fe2cef7d6_favic.png" rel="shortcut icon" type="image/x-icon"/>
+  <link href="../assets/965cac1a6ff18ae4_eleniakrivosrealestate.8c6ff64.css" rel="stylesheet" type="text/css"/>
+  <link href="../assets/3c23dbf62c0fbbf2_63e53d62e031477fe2cef7d6_favic.png" rel="shortcut icon" type="image/x-icon"/>
   <style>
     .ds-nav{position:fixed;top:0;left:0;right:0;z-index:9999;background-color:var(--midnight-blue);border-bottom:1px solid #ffffff29;display:flex;align-items:center;padding:0 5em;height:3.5em;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;}
     .ds-nav::-webkit-scrollbar{display:none;}
@@ -74,7 +80,7 @@
   <div class="home-hero-img-wrapper" style="transform:translate3d(0px,0vh,0px) scale3d(1,1,1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg,0deg);transform-style:preserve-3d;">
     <div class="home-hero-img-container" style="width:100vw;height:100vh;">
       <img alt="" class="home-hero-img" loading="eager" sizes="100vw"
-        src="assets/de0eca22c6773795_63e7bd8354ac2e2ff06b0611_63dc1.webp"
+        src="../assets/de0eca22c6773795_63e7bd8354ac2e2ff06b0611_63dc1.webp"
         srcset="assets/d6dfb47b75d921ff_63e7bd8354ac2e2ff06b0611_63dc1.webp 500w,assets/927f2f83e4d713f9_63e7bd8354ac2e2ff06b0611_63dc1.webp 800w,assets/f8db211a27d57896_63e7bd8354ac2e2ff06b0611_63dc1.webp 1080w,assets/ad8f83bf7c7983f0_63e7bd8354ac2e2ff06b0611_63dc1.webp 1600w,assets/de0eca22c6773795_63e7bd8354ac2e2ff06b0611_63dc1.webp 1920w"
         style="width:100vw;height:100vh;"/>
       <div class="hero-img-overlay" style="opacity:1;"></div>
@@ -89,7 +95,7 @@
     <div class="home-hero-left-content">
       <div class="president-wrapper">
         <div class="face-img-wrapper" style="opacity:1;">
-          <img alt="" class="face-img" height="352" loading="eager" src="assets/f4c18ddba06677c7_65396cd04054e07973e71a62_648a2.webp" width="362"/>
+          <img alt="" class="face-img" height="352" loading="eager" src="../assets/f4c18ddba06677c7_65396cd04054e07973e71a62_648a2.webp" width="362"/>
         </div>
         <div>
           <p class="text-color-white div-hide text-align-center-mobile-l bold">
@@ -106,7 +112,7 @@
     <a class="button w-inline-block" href="#s1">
       <div class="button-icon-wrapper">
         <div class="button-icon-bg" style="transform:translate3d(0px,0px,0px) scale3d(0,0,1);transform-style:preserve-3d;"></div>
-        <img alt="" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg" style="transform:translate3d(-2em,0px,0px);transform-style:preserve-3d;"/>
+        <img alt="" class="button-icon" src="../assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg" style="transform:translate3d(-2em,0px,0px);transform-style:preserve-3d;"/>
       </div>
       <div class="button-label-wrapper" style="transform:translate3d(-2em,0px,0px);transform-style:preserve-3d;">
         <div class="button-label white">Explore the design system</div>
@@ -204,18 +210,18 @@
 <div class="ds-states-row" style="margin-bottom:5em;">
   <div class="ds-state-item">
     <div class="ds-spec">Default - white label</div>
-    <a class="button w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label white">See opportunities</div><div class="button-line"></div></div></a>
+    <a class="button w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="../assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label white">See opportunities</div><div class="button-line"></div></div></a>
   </div>
   <div class="ds-state-item">
     <div class="ds-spec">.button.blue on white bg</div>
     <div style="background:#fff;padding:1em;border-radius:.25em;">
-      <a class="button blue w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg blue"></div><img alt="" class="button-icon" src="assets/c7b329f30c3efca5_63e52ed4aaca246bd5b34016_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label">View property</div><div class="button-line blue"></div></div></a>
+      <a class="button blue w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg blue"></div><img alt="" class="button-icon" src="../assets/c7b329f30c3efca5_63e52ed4aaca246bd5b34016_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label">View property</div><div class="button-line blue"></div></div></a>
     </div>
   </div>
   <div class="ds-state-item">
     <div class="ds-spec">.button.nav-opened on white</div>
     <div style="background:#fff;padding:1em;border-radius:.25em;">
-      <a class="button nav-opened w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg blue"></div><img alt="" class="button-icon" src="assets/72d56544ffbc11e8_63dbc849e33ce368d3769016_arrow.svg"/></div><div class="button-label-wrapper"><div class="button-label-2">discover</div><div class="button-line blue"></div></div></a>
+      <a class="button nav-opened w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg blue"></div><img alt="" class="button-icon" src="../assets/72d56544ffbc11e8_63dbc849e33ce368d3769016_arrow.svg"/></div><div class="button-label-wrapper"><div class="button-label-2">discover</div><div class="button-line blue"></div></div></a>
     </div>
   </div>
   <div class="ds-state-item">
@@ -254,10 +260,10 @@
 <div class="ds-label" style="margin-bottom:2em;">Testimonial Slide Card</div>
 <div style="margin-bottom:5em;max-width:48em;">
   <div class="slide">
-    <img alt="" class="slide-icon" src="assets/7d4e7a836dd1184b_63e52e2b7692a415cf1e858b_63dbc.svg"/>
+    <img alt="" class="slide-icon" src="../assets/7d4e7a836dd1184b_63e52e2b7692a415cf1e858b_63dbc.svg"/>
     <p class="testimonial-text-style">"Working with Akrivos Real Estate was an exceptional experience. Their market knowledge and network opened doors we never imagined possible."</p>
     <div class="testimonial-profile-wrapper">
-      <img alt="" class="testimonial-photo" src="assets/f4c18ddba06677c7_65396cd04054e07973e71a62_648a2.webp"/>
+      <img alt="" class="testimonial-photo" src="../assets/f4c18ddba06677c7_65396cd04054e07973e71a62_648a2.webp"/>
       <div class="testimonial-infos-wrapper">
         <div class="testimonial-name-text-style">Marc Lefebvre</div>
         <div class="testimonial-job-text-style">Investor, Montreal</div>
@@ -274,7 +280,7 @@
       <div class="article-item-title-wrapper"><div class="article-item-title-text-style">Montreal Real Estate Outlook: Investment Opportunities in 2024</div></div>
       <p class="article-item-abstract-text-style">Discover where the savviest investors are placing their capital this season.</p>
     </div>
-    <a class="button w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label white">Read article</div><div class="button-line"></div></div></a>
+    <a class="button w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="../assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label white">Read article</div><div class="button-line"></div></div></a>
   </div>
 </div>
 
@@ -284,7 +290,7 @@
   <div class="line white-16"></div>
   <div class="service-content-wrapper">
     <p>We guide buyers through every step of the acquisition process, from sourcing off-market listings to closing negotiations with precision.</p>
-    <a class="button w-inline-block" href="#" onclick="return false;" style="margin-top:1em;"><div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label white">Learn more</div><div class="button-line"></div></div></a>
+    <a class="button w-inline-block" href="#" onclick="return false;" style="margin-top:1em;"><div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="../assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label white">Learn more</div><div class="button-line"></div></div></a>
   </div>
 </div>
 
@@ -300,8 +306,8 @@
 
 <div class="ds-label" style="margin-bottom:2em;">Slider Controls</div>
 <div class="ds-states-row" style="margin-bottom:3em;">
-  <div class="ds-state-item"><div class="ds-spec">Left arrow .slider-arrow</div><div class="slider-arrow" style="position:relative;width:3.5vw;height:3.5vw;min-width:3em;min-height:3em;"><img alt="" class="slider-icon" src="assets/daab4ed81197cf41_63dbc849e33ce3bd9376901c_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div></div>
-  <div class="ds-state-item"><div class="ds-spec">Right arrow .slider-arrow</div><div class="slider-arrow" style="position:relative;width:3.5vw;height:3.5vw;min-width:3em;min-height:3em;"><img alt="" class="slider-icon" src="assets/23c449768d01c96e_63dbc849e33ce35d0276901b_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div></div>
+  <div class="ds-state-item"><div class="ds-spec">Left arrow .slider-arrow</div><div class="slider-arrow" style="position:relative;width:3.5vw;height:3.5vw;min-width:3em;min-height:3em;"><img alt="" class="slider-icon" src="../assets/daab4ed81197cf41_63dbc849e33ce3bd9376901c_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div></div>
+  <div class="ds-state-item"><div class="ds-spec">Right arrow .slider-arrow</div><div class="slider-arrow" style="position:relative;width:3.5vw;height:3.5vw;min-width:3em;min-height:3em;"><img alt="" class="slider-icon" src="../assets/23c449768d01c96e_63dbc849e33ce35d0276901b_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div></div>
 </div>
 
 </div></section>
@@ -375,7 +381,7 @@
   <div class="ds-motion-card" id="demo-3">
     <div class="ds-label">Image Entrance - scale(1.4) to (1)</div>
     <div class="ds-spec" style="white-space:normal;margin-bottom:1em;">.home-hero-img and .nav-featured-property-img: scale3d(1.4,1.4,1) to (1,1,1) plus opacity 0 to 1. 0.8s</div>
-    <div style="overflow:hidden;height:7em;border-radius:.25em;"><img src="assets/927f2f83e4d713f9_63e7bd8354ac2e2ff06b0611_63dc1.webp" class="anim-img-zoom" alt="" style="object-fit:cover;width:100%;height:100%;display:block;"/></div>
+    <div style="overflow:hidden;height:7em;border-radius:.25em;"><img src="../assets/927f2f83e4d713f9_63e7bd8354ac2e2ff06b0611_63dc1.webp" class="anim-img-zoom" alt="" style="object-fit:cover;width:100%;height:100%;display:block;"/></div>
     <button class="ds-replay-btn" onclick="replayDemo('demo-3')">Replay</button>
   </div>
 
@@ -389,7 +395,7 @@
     <div class="ds-label">Button Hover - icon bg and label slide</div>
     <div class="ds-spec" style="white-space:normal;margin-bottom:1em;">.button-icon-bg: scale(0,0) to (1,1). .button-icon and .button-label-wrapper: translate(-2em) to (0). Duration 0.4s cubic-bezier(.25,.46,.45,.94)</div>
     <a class="button ds-button-hover-demo w-inline-block" href="#" onclick="return false;">
-      <div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div>
+      <div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="../assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div>
       <div class="button-label-wrapper"><div class="button-label white">Hover me</div><div class="button-line"></div></div>
     </a>
   </div>
@@ -438,38 +444,38 @@
 
 <div class="ds-label" style="margin-bottom:1.5em;">White Icons (on dark surface)</div>
 <div class="ds-icon-grid" style="margin-bottom:4em;">
-  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Right" class="button-icon" src="assets/72d56544ffbc11e8_63dbc849e33ce368d3769016_arrow.svg"/></div><div class="ds-spec">Arrow Right</div><div class="ds-spec">.button-icon</div></div>
-  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Diag" class="button-icon" src="assets/4d585ce781cee487_63dbc849e33ce38d5e76901e_arrow.svg"/></div><div class="ds-spec">Arrow Diagonal</div><div class="ds-spec">.button-icon</div></div>
-  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Chevron Left" class="slider-icon" src="assets/daab4ed81197cf41_63dbc849e33ce3bd9376901c_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div><div class="ds-spec">Chevron Left</div><div class="ds-spec">.slider-icon</div></div>
-  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Chevron Right" class="slider-icon" src="assets/23c449768d01c96e_63dbc849e33ce35d0276901b_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div><div class="ds-spec">Chevron Right</div><div class="ds-spec">.slider-icon</div></div>
-  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Close" class="button-icon" src="assets/e9a24a698ba51215_63dc391fd0a3f839367863a8_close.svg"/></div><div class="ds-spec">Close / X</div><div class="ds-spec">.button-icon</div></div>
-  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Quote" class="slide-icon" src="assets/7d4e7a836dd1184b_63e52e2b7692a415cf1e858b_63dbc.svg"/></div><div class="ds-spec">Quote Mark</div><div class="ds-spec">.slide-icon</div></div>
-  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Eye" class="button-icon eye" src="assets/f10d262a11695e95_63e539d058ea4f1e8b7c5978_63dbc.svg"/></div><div class="ds-spec">Eye (view)</div><div class="ds-spec">.button-icon.eye</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Right" class="button-icon" src="../assets/72d56544ffbc11e8_63dbc849e33ce368d3769016_arrow.svg"/></div><div class="ds-spec">Arrow Right</div><div class="ds-spec">.button-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Diag" class="button-icon" src="../assets/4d585ce781cee487_63dbc849e33ce38d5e76901e_arrow.svg"/></div><div class="ds-spec">Arrow Diagonal</div><div class="ds-spec">.button-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Chevron Left" class="slider-icon" src="../assets/daab4ed81197cf41_63dbc849e33ce3bd9376901c_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div><div class="ds-spec">Chevron Left</div><div class="ds-spec">.slider-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Chevron Right" class="slider-icon" src="../assets/23c449768d01c96e_63dbc849e33ce35d0276901b_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div><div class="ds-spec">Chevron Right</div><div class="ds-spec">.slider-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Close" class="button-icon" src="../assets/e9a24a698ba51215_63dc391fd0a3f839367863a8_close.svg"/></div><div class="ds-spec">Close / X</div><div class="ds-spec">.button-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Quote" class="slide-icon" src="../assets/7d4e7a836dd1184b_63e52e2b7692a415cf1e858b_63dbc.svg"/></div><div class="ds-spec">Quote Mark</div><div class="ds-spec">.slide-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Eye" class="button-icon eye" src="../assets/f10d262a11695e95_63e539d058ea4f1e8b7c5978_63dbc.svg"/></div><div class="ds-spec">Eye (view)</div><div class="ds-spec">.button-icon.eye</div></div>
 </div>
 
 <div class="ds-label" style="margin-bottom:1.5em;">Blue Icons (on light surface)</div>
 <div class="ds-icon-grid" style="background:#fff;padding:2em;border-radius:.25em;margin-bottom:4em;">
-  <div class="ds-icon-item"><div style="background:#142b801a;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Right Blue" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="ds-spec" style="color:var(--midnight-blue);">Arrow Right Blue</div><div class="ds-spec" style="color:var(--midnight-blue);">.button-icon</div></div>
-  <div class="ds-icon-item"><div style="background:#142b801a;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Diag Blue" class="button-icon" src="assets/c7b329f30c3efca5_63e52ed4aaca246bd5b34016_63dbc.svg"/></div><div class="ds-spec" style="color:var(--midnight-blue);">Arrow Diagonal Blue</div><div class="ds-spec" style="color:var(--midnight-blue);">.button-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#142b801a;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Right Blue" class="button-icon" src="../assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="ds-spec" style="color:var(--midnight-blue);">Arrow Right Blue</div><div class="ds-spec" style="color:var(--midnight-blue);">.button-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#142b801a;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Diag Blue" class="button-icon" src="../assets/c7b329f30c3efca5_63e52ed4aaca246bd5b34016_63dbc.svg"/></div><div class="ds-spec" style="color:var(--midnight-blue);">Arrow Diagonal Blue</div><div class="ds-spec" style="color:var(--midnight-blue);">.button-icon</div></div>
 </div>
 
 <div class="ds-label" style="margin-bottom:1.5em;">Social Icons</div>
 <div class="ds-icon-grid" style="margin-bottom:3em;">
-  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Facebook white" class="nav-social-icon-img" src="assets/6d045498ebb22030_63dbdddb18319d762c643c5a_faceb.svg"/></div><div class="ds-spec">Facebook (white)</div></div>
-  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="LinkedIn white" class="nav-social-icon-img" src="assets/c4711bf1ee2931a9_63dbdde59322912fb611ecd7_linke.svg"/></div><div class="ds-spec">LinkedIn (white)</div></div>
-  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Email white" class="nav-social-icon-img" src="assets/25be3b5ba1e24892_63de89b803e95f6954def6ea_email.svg"/></div><div class="ds-spec">Email (white)</div></div>
-  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="YouTube" class="nav-social-icon-img" src="assets/2680404289914f0e_64b0403d57bb31b53b93fcb7_youtu.svg"/></div><div class="ds-spec">YouTube</div></div>
-  <div class="ds-icon-item"><div style="background:#fff;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Facebook blue" class="nav-social-icon-img" src="assets/22e8efed359475a0_63e52faf5a6f4df4f4982e49_63dbf.svg"/></div><div class="ds-spec">Facebook (blue)</div></div>
-  <div class="ds-icon-item"><div style="background:#fff;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="LinkedIn blue" class="nav-social-icon-img" src="assets/edd9bc07175919d1_63e52fb64f5f14261ab2cfe3_63dbf.svg"/></div><div class="ds-spec">LinkedIn (blue)</div></div>
-  <div class="ds-icon-item"><div style="background:#fff;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Email blue" class="nav-social-icon-img" src="assets/3a57da577733eeca_63e52fbe42a0eb517735cd68_63de8.svg"/></div><div class="ds-spec">Email (blue)</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Facebook white" class="nav-social-icon-img" src="../assets/6d045498ebb22030_63dbdddb18319d762c643c5a_faceb.svg"/></div><div class="ds-spec">Facebook (white)</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="LinkedIn white" class="nav-social-icon-img" src="../assets/c4711bf1ee2931a9_63dbdde59322912fb611ecd7_linke.svg"/></div><div class="ds-spec">LinkedIn (white)</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Email white" class="nav-social-icon-img" src="../assets/25be3b5ba1e24892_63de89b803e95f6954def6ea_email.svg"/></div><div class="ds-spec">Email (white)</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="YouTube" class="nav-social-icon-img" src="../assets/2680404289914f0e_64b0403d57bb31b53b93fcb7_youtu.svg"/></div><div class="ds-spec">YouTube</div></div>
+  <div class="ds-icon-item"><div style="background:#fff;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Facebook blue" class="nav-social-icon-img" src="../assets/22e8efed359475a0_63e52faf5a6f4df4f4982e49_63dbf.svg"/></div><div class="ds-spec">Facebook (blue)</div></div>
+  <div class="ds-icon-item"><div style="background:#fff;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="LinkedIn blue" class="nav-social-icon-img" src="../assets/edd9bc07175919d1_63e52fb64f5f14261ab2cfe3_63dbf.svg"/></div><div class="ds-spec">LinkedIn (blue)</div></div>
+  <div class="ds-icon-item"><div style="background:#fff;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Email blue" class="nav-social-icon-img" src="../assets/3a57da577733eeca_63e52fbe42a0eb517735cd68_63de8.svg"/></div><div class="ds-spec">Email (blue)</div></div>
 </div>
 
 <div style="margin-top:2em;padding:1.5em;border:1px solid #ffffff14;border-radius:.25em;">
   <div class="ds-label" style="margin-bottom:.75em;">Brand Logos Used On-site</div>
   <div style="display:flex;gap:3em;align-items:center;flex-wrap:wrap;">
-    <div class="ds-icon-item"><img alt="Remax" src="assets/20d72f8681597454_63dbde41d3174f4bcfb544cb_Remax.png" style="height:2.5em;object-fit:contain;"/><div class="ds-spec">Remax</div></div>
-    <div class="ds-icon-item"><img alt="McGillivray" src="assets/88576a64df1012c0_64b0263b4c70c1160b072f4e_mcgil.png" style="height:2.5em;object-fit:contain;"/><div class="ds-spec">McGillivray</div></div>
-    <div class="ds-icon-item"><img alt="Uroboro" src="assets/64448aa538af5de9_63dbd8e9706bb70016ca4fe0_Urobo.svg" style="height:2.5em;object-fit:contain;filter:brightness(0) invert(1);"/><div class="ds-spec">Uroboro</div></div>
+    <div class="ds-icon-item"><img alt="Remax" src="../assets/20d72f8681597454_63dbde41d3174f4bcfb544cb_Remax.png" style="height:2.5em;object-fit:contain;"/><div class="ds-spec">Remax</div></div>
+    <div class="ds-icon-item"><img alt="McGillivray" src="../assets/88576a64df1012c0_64b0263b4c70c1160b072f4e_mcgil.png" style="height:2.5em;object-fit:contain;"/><div class="ds-spec">McGillivray</div></div>
+    <div class="ds-icon-item"><img alt="Uroboro" src="../assets/64448aa538af5de9_63dbd8e9706bb70016ca4fe0_Urobo.svg" style="height:2.5em;object-fit:contain;filter:brightness(0) invert(1);"/><div class="ds-spec">Uroboro</div></div>
   </div>
 </div>
 
@@ -485,15 +491,15 @@
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2em;">
     <p style="margin:0;font-size:1em;opacity:.6;">Documents the exact design system of eleniakrivosrealestate.webflow.io. All class names, tokens, assets and animations are original.</p>
     <div style="display:flex;gap:1.5em;">
-      <a href="https://www.facebook.com/profile.php?id=100088932610403" class="footer-social-link"><img alt="FB" class="footer-social-icon" src="assets/6d045498ebb22030_63dbdddb18319d762c643c5a_faceb.svg"/></a>
-      <a href="https://www.linkedin.com/in/akrivosrealestategroup/" class="footer-social-link"><img alt="LI" class="footer-social-icon" src="assets/c4711bf1ee2931a9_63dbdde59322912fb611ecd7_linke.svg"/></a>
-      <a href="mailto:eleni@remax-quebec.com" class="footer-social-link"><img alt="Email" class="footer-social-icon" src="assets/25be3b5ba1e24892_63de89b803e95f6954def6ea_email.svg"/></a>
+      <a href="https://www.facebook.com/profile.php?id=100088932610403" rel="noopener noreferrer" class="footer-social-link"><img alt="FB" class="footer-social-icon" src="../assets/6d045498ebb22030_63dbdddb18319d762c643c5a_faceb.svg"/></a>
+      <a href="https://www.linkedin.com/in/akrivosrealestategroup/" rel="noopener noreferrer" class="footer-social-link"><img alt="LI" class="footer-social-icon" src="../assets/c4711bf1ee2931a9_63dbdde59322912fb611ecd7_linke.svg"/></a>
+      <a href="mailto:eleni@remax-quebec.com" class="footer-social-link"><img alt="Email" class="footer-social-icon" src="../assets/25be3b5ba1e24892_63de89b803e95f6954def6ea_email.svg"/></a>
     </div>
   </div>
 </footer>
 
 </div>
-<script src="assets/f7f6a5894f1d19dd_jquery-3.5.1.min.dc5e7f18c8.js"></script>
-<script src="assets/af6b543d8443482a_eleniakrivosrealestate.4d07179.js"></script>
+<script src="../assets/f7f6a5894f1d19dd_jquery-3.5.1.min.dc5e7f18c8.js"></script>
+<script src="../assets/af6b543d8443482a_eleniakrivosrealestate.4d07179.js"></script>
 </body>
 </html>

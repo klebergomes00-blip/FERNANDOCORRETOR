@@ -2,6 +2,12 @@
 <html lang="pt-BR">
 
 <head>
+
+  <!-- Security Headers (Fallback) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; font-src 'self' data:; img-src 'self' data: https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://c.tile.openstreetmap.org; connect-src 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Akrivos Real Estate - Cinematic Experience</title>
@@ -9,493 +15,9 @@
     <!-- Load Design System CSS -->
     <link href="assets/965cac1a6ff18ae4_eleniakrivosrealestate.8c6ff64.css" rel="stylesheet" type="text/css" />
 
-    <style>
-        :root {
-            --royal-blue: #142b80;
-            --midnight-blue: #123524;
-            --white: #ffffff;
-            --white-60: rgba(255, 255, 255, 0.6);
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--midnight-blue);
-            color: var(--white);
-            font-family: Generalsans, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            overscroll-behavior: none;
-        }
-
-        /* 
-         * SCROLL CONTAINER
-         * 300vh para permitir um scroll longo que controlará a duração do vídeo
-         */
-        #hero-scroll-container {
-            position: relative;
-            width: 100%;
-            height: 350vh;
-        }
-
-        /* 
-         * STICKY VIEWPORT
-         * Prende o canvas e a UI na tela enquanto o usuário rola pelos 350vh
-         */
-        #hero-sticky {
-            position: sticky;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* CONTAINER DA SEQUÊNCIA DE IMAGENS */
-        #video-container {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            background-color: #000;
-            /* Fundo escuro enquanto as imagens carregam */
-        }
-
-        #hero-canvas {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            /* CSS mágico que faz o Canvas se comportar como um vídeo/imagem de fundo */
-            transform: scale(1.05);
-            /* Escala inicial para permitir um leve parallax/zoom-out */
-            will-change: transform;
-        }
-
-        /* OVERLAY SUTIL */
-        .video-overlay {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, rgba(18, 53, 36, 0.1) 0%, rgba(18, 53, 36, 0.5) 100%),
-                linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.6) 100%);
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        /* HEADER MINIMALISTA */
-        header {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            padding: 3em 5em;
-            box-sizing: border-box;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 10;
-        }
-
-        .header-logo,
-        .header-menu-item {
-            font-family: Generalsans, sans-serif;
-            font-size: 0.75em;
-            font-weight: 500;
-            letter-spacing: -0.02vw;
-            text-transform: uppercase;
-            color: var(--white);
-            cursor: pointer;
-            opacity: 0;
-            /* Animado via GSAP */
-            transition: opacity 0.3s ease;
-        }
-
-        .header-logo:hover,
-        .header-menu-item:hover {
-            opacity: 0.6 !important;
-        }
-
-        .header-menu {
-            display: flex;
-            gap: 3em;
-        }
-
-        /* LETTERING PRINCIPAL */
-        .lettering-container {
-            position: absolute;
-            top: 50%;
-            left: 5em;
-            transform: translateY(-50%);
-            z-index: 5;
-            width: calc(100% - 10em);
-        }
-
-        .main-lettering {
-            font-family: Oranienbaum, serif;
-            font-size: clamp(2.5rem, 4.5vw, 4.5rem);
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-            margin: 0;
-            color: var(--white);
-        }
-
-        /* INFORMAÇÕES DO CORRETOR */
-        .realtor-info {
-            position: absolute;
-            right: 5em;
-            bottom: 25vh;
-            z-index: 6;
-            max-width: 320px;
-            opacity: 0;
-            /* Animado via GSAP */
-            display: flex;
-            flex-direction: column;
-            gap: 0.5em;
-        }
-
-        .realtor-name {
-            font-family: Generalsans, sans-serif;
-            font-size: 1em;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .realtor-creci {
-            font-family: Generalsans, sans-serif;
-            font-size: 0.75em;
-            color: var(--white-60);
-            margin-bottom: 1em;
-        }
-
-        .realtor-quote {
-            font-family: Oranienbaum, serif;
-            font-size: 1.5em;
-            line-height: 1.3;
-            color: var(--white);
-        }
-
-        /* CTA EDITORIAL */
-        .cta-container {
-            position: absolute;
-            bottom: 4em;
-            left: 5em;
-            z-index: 10;
-            opacity: 0;
-            /* Animado via GSAP */
-        }
-
-        .cta-link {
-            display: flex;
-            align-items: center;
-            gap: 1.5em;
-            text-decoration: none;
-            color: var(--white);
-            font-family: Generalsans, sans-serif;
-            font-size: 0.75em;
-            font-weight: 500;
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
-            cursor: pointer;
-        }
-
-        .cta-line-wrapper {
-            display: flex;
-            align-items: center;
-        }
-
-        .cta-line {
-            width: 40px;
-            height: 1px;
-            background-color: var(--white);
-            transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .cta-arrow {
-            margin-left: -5px;
-            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .cta-link:hover .cta-line {
-            width: 70px;
-        }
-
-        .cta-link:hover .cta-arrow {
-            transform: translateX(10px);
-        }
-
-        /* SCROLL INDICATOR */
-        .scroll-indicator {
-            position: absolute;
-            bottom: 3em;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.75em;
-            font-family: Generalsans, sans-serif;
-            font-size: 0.65em;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--white-60);
-            opacity: 0;
-        }
-
-        .scroll-line {
-            width: 1px;
-            height: 30px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 100%);
-            animation: scroll-pulse 2s infinite ease-in-out;
-        }
-
-        @keyframes scroll-pulse {
-            0% {
-                transform: scaleY(0);
-                transform-origin: top;
-            }
-
-            50% {
-                transform: scaleY(1);
-                transform-origin: top;
-            }
-
-            50.1% {
-                transform: scaleY(1);
-                transform-origin: bottom;
-            }
-
-            100% {
-                transform: scaleY(0);
-                transform-origin: bottom;
-            }
-        }
-
-        /* LOADER CORTINA */
-        #loader {
-            position: fixed;
-            inset: 0;
-            background-color: var(--midnight-blue);
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .loader-text {
-            font-family: Oranienbaum, serif;
-            font-size: 2em;
-            color: var(--white);
-            animation: pulse 1.5s infinite alternate;
-        }
-
-        .loader-instructions {
-            position: absolute;
-            bottom: 2em;
-            font-family: Generalsans, sans-serif;
-            font-size: 0.75em;
-            color: rgba(255, 255, 255, 0.5);
-            text-align: center;
-        }
-
-        @keyframes pulse {
-            0% {
-                opacity: 0.4;
-            }
-
-            100% {
-                opacity: 1;
-            }
-        }
-
-        /* RESPONSIVIDADE */
-        @media (max-width: 1024px) {
-            header {
-                padding: 2.5em 3em;
-            }
-
-            .lettering-container {
-                left: 3em;
-                width: calc(100% - 6em);
-            }
-
-            .realtor-info {
-                right: 3em;
-                bottom: 20vh;
-                max-width: 280px;
-            }
-
-            .cta-container {
-                left: 3em;
-                bottom: 3em;
-            }
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 2em 1.5em;
-            }
-
-            .header-menu-item:not(.mobile-visible) {
-                display: none;
-            }
-
-            .lettering-container {
-                left: 1.5em;
-                width: calc(100% - 3em);
-                top: 25%;
-                transform: none;
-            }
-
-            .main-lettering {
-                font-size: clamp(3rem, 13vw, 5rem);
-            }
-
-            .realtor-info {
-                right: auto;
-                left: 1.5em;
-                bottom: 20vh;
-                max-width: 85%;
-            }
-
-            .cta-container {
-                left: 1.5em;
-                bottom: 2.5em;
-            }
-
-            #hero-scroll-container {
-                height: 400vh;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .scroll-line {
-                animation: none;
-                height: 15px;
-                background: rgba(255, 255, 255, 0.6);
-            }
-        }
-
-        /* ========================================== */
-        /* SEÇÃO CURADORIA                            */
-        /* ========================================== */
-        .section-curadoria {
-            background-color: #ffffff;
-            color: var(--midnight-blue);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 8em 5em;
-            position: relative;
-            z-index: 10;
-        }
-
-        .curadoria-container {
-            width: 100%;
-            max-width: 1600px;
-            margin: 0 auto;
-        }
-
-        .curadoria-overline {
-            display: flex;
-            align-items: center;
-            gap: 1.5em;
-            margin-bottom: 6em;
-            overflow: hidden;
-        }
-        
-        .curadoria-line {
-            height: 1px;
-            background-color: rgba(18, 53, 36, 0.2);
-            flex: 1;
-            transform-origin: left;
-        }
-
-        .curadoria-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6em;
-            align-items: end;
-        }
-
-        .curadoria-headline {
-            font-family: Oranienbaum, serif;
-            font-size: clamp(2rem, 4.5vw, 5.5rem);
-            line-height: 0.9;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-            margin: 0;
-            font-weight: 400;
-        }
-
-        .curadoria-line-wrap {
-            display: block;
-            overflow: hidden; 
-            padding-bottom: 0.1em;
-        }
-
-        .curadoria-headline-wrap {
-            /* max-width removido para não quebrar o layout das spans */
-        }
-        
-        .curadoria-line-inner {
-            display: block;
-        }
-
-        .italic-accent {
-            font-style: italic;
-            padding-left: 0.5em; 
-            opacity: 0.8;
-        }
-
-        .curadoria-text-wrap {
-            padding-bottom: 1em; 
-            max-width: 36ch;
-            margin-left: auto;
-        }
-
-        .curadoria-text {
-            font-family: Generalsans, sans-serif;
-            font-size: 1.15em;
-            line-height: 1.4;
-            color: var(--midnight-blue);
-            margin: 0;
-        }
-
-        .mt-spacing {
-            margin-top: 1em;
-        }
-
-        /* Mobile */
-        @media screen and (max-width: 768px) {
-            .section-curadoria {
-                padding: 6em 1.5em;
-                min-height: auto;
-            }
-            .curadoria-overline {
-                margin-bottom: 4em;
-            }
-            .curadoria-grid {
-                grid-template-columns: 1fr;
-                gap: 3em;
-            }
-            .italic-accent {
-                padding-left: 0.25em;
-            }
-            .curadoria-text {
-                font-size: 1.25em;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 </head>
 
 <body>
@@ -523,9 +45,6 @@
             <header>
                 <div class="header-logo">Xavier & Silva Imobiliaria.</div>
                 <div class="header-menu">
-                    <div class="header-menu-item">Imóveis</div>
-                    <div class="header-menu-item mobile-visible">PT</div>
-                    <div class="header-menu-item mobile-visible">☰</div>
                 </div>
             </header>
 
@@ -565,39 +84,546 @@
     </main>
 
     <!-- ========================================== -->
-    <!-- 02. CURADORIA (SEGUNDA DOBRA)              -->
+    <!-- 02. CURADORIA (SEGUNDA DOBRA - GLASS)      -->
     <!-- ========================================== -->
     <section id="curadoria" class="section-curadoria">
-        <div class="curadoria-container">
-            <!-- Identificador -->
-            <div class="curadoria-overline">
-                <span class="overline-text" style="font-family: Generalsans, sans-serif; font-size: 0.75em; font-weight: 500; text-transform: uppercase;">02 &mdash; CURADORIA</span>
-                <div class="curadoria-line"></div>
-            </div>
+        
+        <!-- Video Fullscreen de Fundo -->
+        <video class="curadoria-bg-video" 
+               muted playsinline loop preload="metadata" 
+               data-src="./media/video2.mp4">
+        </video>
 
-            <!-- Grid de conteúdo -->
-            <div class="curadoria-grid">
-                <!-- Headline -->
-                <div class="curadoria-headline-wrap">
-                    <h2 class="curadoria-headline">
-                        <span class="curadoria-line-wrap"><span class="curadoria-line-inner">ALGUNS LUGARES</span></span>
-                        <span class="curadoria-line-wrap"><span class="curadoria-line-inner">SÃO ENCONTRADOS.</span></span>
-                        <span class="curadoria-line-wrap"><span class="curadoria-line-inner italic-accent">OUTROS,</span></span>
-                        <span class="curadoria-line-wrap"><span class="curadoria-line-inner">SÃO ESCOLHIDOS.</span></span>
-                    </h2>
-                </div>
+        <!-- Overlay escura opcional para dar contraste -->
+        <div class="curadoria-overlay"></div>
 
-                <!-- Texto Complementar -->
-                <div class="curadoria-text-wrap">
-                    <p class="curadoria-text">
-                        Uma seleção criteriosa de propriedades para quem valoriza arquitetura, localização, exclusividade e patrimônio.
-                    </p>
-                    <p class="curadoria-text mt-spacing">
-                        Cada imóvel apresentado é escolhido para representar mais do que uma oportunidade — representa uma possibilidade.
-                    </p>
+        <div class="curadoria-glass-container">
+            <!-- Center Text (Glass Card) -->
+            <div class="curadoria-glass-card">
+                <h3 class="editorial-title" style="margin-bottom: 2em; color: #fff; background: rgba(255,255,255,0.1);">CURADORIA IMOBILIÁRIA</h3>
+                
+                <h2 class="curadoria-headline" style="font-size: clamp(2rem, 4vw, 4rem); text-align: center; color: #fff;">
+                    <span class="curadoria-line-wrap"><span class="curadoria-line-inner">ALGUNS LUGARES</span></span>
+                    <span class="curadoria-line-wrap"><span class="curadoria-line-inner">SÃO ENCONTRADOS.</span></span>
+                    <span class="curadoria-line-wrap"><span class="curadoria-line-inner italic-accent">OUTROS, SÃO ESCOLHIDOS.</span></span>
+                </h2>
+                
+                <p class="editorial-text" style="max-width: 600px; margin: 2em auto; color: #e0e0e0;">
+                    "Uma seleção criteriosa de propriedades onde arquitetura, localização e potencial se encontram."
+                </p>
+                
+                <div class="next-section-cta">
+                    <a href="#properties" class="explore-link" style="color: #fff;">EXPLORE OS IMÓVEIS <span class="arrow">→</span></a>
                 </div>
             </div>
         </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 03. PROPRIEDADES (SCROLL STORYTELLING)     -->
+    <!-- ========================================== -->
+    <section id="properties" class="section-properties">
+        <div class="properties-intro">
+            <h2 class="properties-headline">
+                <span class="prop-line-wrap"><span class="prop-line">UMA SELEÇÃO</span></span>
+                <span class="prop-line-wrap"><span class="prop-line">À ALTURA</span></span>
+                <span class="prop-line-wrap"><span class="prop-line">DAS SUAS</span></span>
+                <span class="prop-line-wrap"><span class="prop-line italic-accent">ESCOLHAS.</span></span>
+            </h2>
+            <p class="editorial-text prop-intro-text">Imóveis escolhidos por localização, arquitetura e potencial para quem procura mais do que um endereço.</p>
+        </div>
+
+        <!-- Pinned Stage -->
+        <div class="properties-stage-wrapper">
+            <div class="properties-sticky-stage">
+                
+                <!-- Dynamic Background Media -->
+                <div class="properties-media-container">
+                    <!-- Media 1 -->
+                    <div class="prop-media-wrapper prop-scene-0 active">
+                        <video class="prop-media-element" muted playsinline preload="metadata" loop data-src="./media/imoveis/Camera_zooming_through_dining_area_202608100127.mp4"></video>
+                    </div>
+                    <!-- Media 2 -->
+                    <div class="prop-media-wrapper prop-scene-1">
+                        <video class="prop-media-element" muted playsinline preload="metadata" loop data-src="./media/imoveis/zoon_out_1080p_202608100132.mp4"></video>
+                    </div>
+                    <!-- Media 3 -->
+                    <div class="prop-media-wrapper prop-scene-2">
+                        <video class="prop-media-element" muted playsinline preload="metadata" loop data-src="./media/imoveis/Dolly-in_shot_through_apartment_1080p_202608100126.mp4"></video>
+                    </div>
+                </div>
+
+                <!-- Foreground Content & Progress -->
+                <div class="properties-content-container">
+                    <!-- Progress Indicator -->
+                    <div class="prop-progress">
+                        <span class="prop-current">01</span>
+                        <div class="prop-progress-bar"><div class="prop-progress-fill"></div></div>
+                        <span class="prop-total">03</span>
+                    </div>
+
+                    <!-- Info Cards -->
+                    <div class="prop-info-list">
+                        <!-- Info 1 -->
+                        <div class="prop-info prop-scene-info-0 active">
+                            <div class="info-text-style prop-overline">IMÓVEL 01</div>
+                            <h4 class="prop-title">Residencial Porto Maranata</h4>
+                            <div class="prop-location">Goiânia · GO</div>
+                            <div class="prop-price">R$ 205.000,00</div>
+                            <div class="prop-specs">
+                                <span>46 M²</span> &nbsp;|&nbsp; <span>2 QUARTOS</span> &nbsp;|&nbsp; <span>ÁREA DE LAZER COMPLETA</span>
+                            </div>
+                            <a href="#" class="explore-link prop-cta">EXPLORAR IMÓVEL <span class="arrow">→</span></a>
+                        </div>
+                        
+                        <!-- Info 2 -->
+                        <div class="prop-info prop-scene-info-1">
+                            <div class="info-text-style prop-overline">IMÓVEL 02</div>
+                            <h4 class="prop-title">Residencial Porto Dourado 3</h4>
+                            <div class="prop-location">Goiânia · GO</div>
+                            <div class="prop-price">R$ 220.000,00</div>
+                            <div class="prop-specs">
+                                <span>46 M²</span> &nbsp;|&nbsp; <span>2 QUARTOS</span> &nbsp;|&nbsp; <span>ÁREA DE LAZER COMPLETA</span>
+                            </div>
+                            <a href="#" class="explore-link prop-cta">EXPLORAR IMÓVEL <span class="arrow">→</span></a>
+                        </div>
+                        
+                        <!-- Info 3 -->
+                        <div class="prop-info prop-scene-info-2">
+                            <div class="info-text-style prop-overline">IMÓVEL 03</div>
+                            <h4 class="prop-title">Estância Dourados II</h4>
+                            <div class="prop-location">Goiânia · GO</div>
+                            <div class="prop-price">R$ 250.000,00</div>
+                            <div class="prop-specs">
+                                <span>Apartamentos de 2 quartos e áreas de lazer para todos os momentos</span>
+                            </div>
+                            <a href="#" class="explore-link prop-cta">EXPLORAR IMÓVEL <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 04. O CORRETOR                             -->
+    <!-- ========================================== -->
+    <section id="agent" class="section-agent">
+        <div class="agent-layout-wrapper">
+            <!-- Container Principal da Imagem -->
+            <div class="agent-media-container">
+                <img src="./media/FERNANDO.jpg" alt="[NOME DO CORRETOR]" class="agent-media" />
+                
+                <!-- Badge -->
+                <div class="agent-badge">
+                    <span class="badge-dot"></span> Corretor Especialista
+                </div>
+            </div>
+
+            <!-- Glass Card Sobreposto -->
+            <div class="agent-glass-card">
+                <!-- Icone de Citação -->
+                <div class="agent-quote-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 9H6C6 6.79086 7.79086 5 10 5V3C6.68629 3 4 5.68629 4 9V19H10V9ZM20 9H16C16 6.79086 17.7908 5 20 5V3C16.6863 3 14 5.68629 14 9V19H20V9Z" fill="#ff6b35"/>
+                    </svg>
+                </div>
+                
+                <p class="agent-quote-text">
+                    "Mais do que apresentar um imóvel, meu trabalho é compreender o que cada cliente procura e transformar essa busca em uma escolha segura. Encontrar o imóvel certo começa muito antes de abrir uma porta."
+                </p>
+                
+                <div class="agent-author-info">
+                    <div class="agent-name">Fernando Junior</div>
+                    <div class="agent-role">CRECI 41307 <img src="https://flagcdn.com/24x18/br.png" alt="BR" style="display:inline-block; margin-left: 6px; height: 12px; border-radius: 2px;"></div>
+                </div>
+
+                <div class="agent-cta-wrapper">
+                    <a href="https://wa.me/556282344650?text=Ol%C3%A1!%20Tudo%20bem%3F%20Encontrei%20seu%20contato%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade%20imobili%C3%A1ria.%20Poderia%20me%20ajudar%3F" class="agent-cta-link" target="_blank" rel="noopener noreferrer">FALAR COM O CORRETOR <span class="arrow">→</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 05. MÉTODO                                 -->
+    <!-- ========================================== -->
+    <section id="metodo" class="section-method">
+        <div class="method-scroll-area">
+            <div class="method-pin-content">
+                <div class="method-layout">
+                    <!-- Esquerda: Fixo -->
+                    <div class="method-left">
+                        <div class="method-overline">05 — MÉTODO</div>
+                        <h2 class="method-headline">NÃO É SOBRE ENCONTRAR UM IMÓVEL.<br/>É SOBRE ENCONTRAR O CERTO.</h2>
+                        <p class="method-subheadline">Uma abordagem próxima, criteriosa e personalizada para transformar uma busca em uma escolha segura.</p>
+                        
+                        <div class="method-cta-wrapper">
+                            <a href="https://wa.me/556282344650?text=Ol%C3%A1!%20Tudo%20bem%3F%20Encontrei%20seu%20contato%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade%20imobili%C3%A1ria.%20Poderia%20me%20ajudar%3F" class="method-cta-link" target="_blank" rel="noopener noreferrer">FALAR COM O CORRETOR <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+
+                    <!-- Direita: Cards Horizontais -->
+                    <div class="method-right">
+                        <div class="method-cards-wrapper">
+                            
+                            <div class="method-glass-card">
+                                <div class="card-chapter">01 / 04</div>
+                                <h3 class="card-title">Entender</h3>
+                                <p class="card-text">Antes de apresentar qualquer propriedade, é preciso entender o que realmente importa para você.</p>
+                            </div>
+                            
+                            <div class="method-glass-card">
+                                <div class="card-chapter">02 / 04</div>
+                                <h3 class="card-title">Selecionar</h3>
+                                <p class="card-text">A busca é filtrada rigorosamente por localização, arquitetura, momento e seu objetivo.</p>
+                            </div>
+                            
+                            <div class="method-glass-card">
+                                <div class="card-chapter">03 / 04</div>
+                                <h3 class="card-title">Conhecer</h3>
+                                <p class="card-text">Cada propriedade é apresentada com contexto, clareza absoluta e atenção aos detalhes.</p>
+                            </div>
+                            
+                            <div class="method-glass-card">
+                                <div class="card-chapter">04 / 04</div>
+                                <h3 class="card-title">Concretizar</h3>
+                                <p class="card-text">Do primeiro contato à decisão, o acompanhamento permanece próximo e seguro.</p>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 06. EXPERIÊNCIA E RESULTADOS               -->
+    <!-- ========================================== -->
+    <section id="experiencia" class="section-experience">
+        <div class="experience-container">
+            
+            <!-- Coluna Esquerda: Textos Editoriais -->
+            <div class="experience-content">
+                <div class="experience-overline">06 — EXPERIÊNCIA</div>
+                
+                <h2 class="experience-headline">RESULTADOS<br/>NÃO ACONTECEM<br/>POR ACASO.</h2>
+                
+                <p class="experience-text">
+                    Experiência, conhecimento de mercado e acompanhamento próximo em cada etapa de uma decisão que vai muito além de um imóvel.
+                </p>
+
+                <div class="experience-quote">
+                    Porque uma boa negociação começa muito antes da assinatura.
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Grid de Estatísticas dinâmico -->
+            <!-- Esse container será populado via Javascript -->
+            <div class="stats-grid" id="stats-container">
+                <!-- Os itens serão injetados aqui -->
+            </div>
+
+        </div>
+
+        <div class="experience-outro">
+            <p class="experience-outro-text">
+                Os números mostram uma parte da história.<br/>Os clientes contam o restante.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 07. EXPERIÊNCIAS (DEPOIMENTOS MARQUEE)     -->
+    <!-- ========================================== -->
+    <section id="experiencias" class="section-marquee">
+        
+        <div class="marquee-header">
+            <div class="testim-overline">07 — Experiências</div>
+            <h2 class="testim-headline">QUEM VIVEU A EXPERIÊNCIA,<br>CONTA MELHOR.</h2>
+        </div>
+
+        <div class="marquee-container">
+            <!-- Linha 1: Esquerda -->
+            <div class="marquee-row left">
+                <!-- Track Original -->
+                <div class="marquee-track left">
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"O Fernando entendeu exatamente o que eu buscava. A curadoria de apartamentos de alto padrão foi impecável e encontrei o imóvel perfeito na primeira semana."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">RA</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Roberto Almeida</span>
+                                <span class="marquee-role">Empresário &middot; Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Transação transparente e ágil. Ter o acompanhamento do Fernando Junior me deu muita segurança para investir no mercado imobiliário sem medo."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">MC</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Mariana Costa</span>
+                                <span class="marquee-role">Investidora &middot; Aparecida de Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Muito mais que um corretor, um consultor de verdade. O nível de detalhe e conhecimento técnico sobre construtoras fez toda a diferença na nossa decisão."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">TM</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Dr. Thiago Mendes</span>
+                                <span class="marquee-role">Médico Cirurgião &middot; Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Excelente atendimento do início ao fim! Ele nos ajudou a encontrar um apartamento espaçoso para a família com a melhor negociação possível na região."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">CR</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Camila e Rodrigo</span>
+                                <span class="marquee-role">Comerciantes &middot; Aparecida de Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Track Duplicado (para loop contínuo) -->
+                <div class="marquee-track left">
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"O Fernando entendeu exatamente o que eu buscava. A curadoria de apartamentos de alto padrão foi impecável e encontrei o imóvel perfeito na primeira semana."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">RA</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Roberto Almeida</span>
+                                <span class="marquee-role">Empresário &middot; Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Transação transparente e ágil. Ter o acompanhamento do Fernando Junior me deu muita segurança para investir no mercado imobiliário sem medo."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">MC</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Mariana Costa</span>
+                                <span class="marquee-role">Investidora &middot; Aparecida de Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Muito mais que um corretor, um consultor de verdade. O nível de detalhe e conhecimento técnico sobre construtoras fez toda a diferença na nossa decisão."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">TM</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Dr. Thiago Mendes</span>
+                                <span class="marquee-role">Médico Cirurgião &middot; Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Excelente atendimento do início ao fim! Ele nos ajudou a encontrar um apartamento espaçoso para a família com a melhor negociação possível na região."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">CR</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Camila e Rodrigo</span>
+                                <span class="marquee-role">Comerciantes &middot; Aparecida de Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linha 2: Direita -->
+            <div class="marquee-row right">
+                <!-- Track Original -->
+                <div class="marquee-track right">
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Sempre focado em oferecer exclusividade. Não perdi tempo visitando imóveis que não tinham o meu perfil. Fernando Junior acertou em cheio no nosso novo lar."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">JC</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Juliana Castro</span>
+                                <span class="marquee-role">Arquiteta &middot; Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Estava buscando uma oportunidade de investimento segura. O Fernando me apresentou dados de mercado incríveis e fechamos um negócio excelente."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">LV</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Leonardo Vieira</span>
+                                <span class="marquee-role">Eng. de Software &middot; Aparecida de Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"A atenção aos detalhes e o suporte jurídico na assinatura do contrato me surpreenderam muito. Profissionalismo que é raro de encontrar hoje em dia."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">PN</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Patricia Nogueira</span>
+                                <span class="marquee-role">Advogada &middot; Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Mudamos de estado e precisávamos de alguém de extrema confiança. O Fernando Junior cuidou de tudo pra gente de forma rápida e impecável."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">FS</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Família Silveira</span>
+                                <span class="marquee-role">Servidores Públicos &middot; Aparecida de Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Track Duplicado (para loop contínuo) -->
+                <div class="marquee-track right">
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Sempre focado em oferecer exclusividade. Não perdi tempo visitando imóveis que não tinham o meu perfil. Fernando Junior acertou em cheio no nosso novo lar."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">JC</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Juliana Castro</span>
+                                <span class="marquee-role">Arquiteta &middot; Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Estava buscando uma oportunidade de investimento segura. O Fernando me apresentou dados de mercado incríveis e fechamos um negócio excelente."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">LV</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Leonardo Vieira</span>
+                                <span class="marquee-role">Eng. de Software &middot; Aparecida de Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"A atenção aos detalhes e o suporte jurídico na assinatura do contrato me surpreenderam muito. Profissionalismo que é raro de encontrar hoje em dia."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">PN</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Patricia Nogueira</span>
+                                <span class="marquee-role">Advogada &middot; Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="marquee-card">
+                        <p class="marquee-quote">"Mudamos de estado e precisávamos de alguém de extrema confiança. O Fernando Junior cuidou de tudo pra gente de forma rápida e impecável."</p>
+                        <div class="marquee-divider"></div>
+                        <div class="marquee-author">
+                            <div class="marquee-avatar">FS</div>
+                            <div class="marquee-info">
+                                <span class="marquee-name">Família Silveira</span>
+                                <span class="marquee-role">Servidores Públicos &middot; Aparecida de Goiânia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="testim-outro">
+            <p class="testim-outro-text">
+                Agora, descubra onde essa experiência acontece.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- 08. ONDE ENCONTRAR (REGIÕES)               -->
+    <!-- ========================================== -->
+    <section id="onde-encontrar" class="section-locations">
+        
+        <div class="locations-header">
+            <div class="loc-overline">08 — ONDE ENCONTRAR</div>
+            <h2 class="loc-headline">O MAPA DE<br>OPORTUNIDADES.</h2>
+            <p class="loc-text">
+                Explore as melhores propriedades de Goiânia e Aparecida de Goiânia em um mapa interativo exclusivo.
+            </p>
+        </div>
+
+        <div class="locations-map-layout">
+            
+            <!-- Esquerda: Lista de Imóveis (Scrollável) -->
+            <div class="locations-list-panel" id="properties-list">
+                <!-- Populado via JS -->
+            </div>
+
+            <!-- Direita: Mapa Interativo (Sticky) -->
+            <div class="locations-map-panel">
+                <div id="leaflet-map" class="interactive-map"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 10. O PRÓXIMO PASSO (FECHAMENTO / FOOTER)  -->
+    <!-- ========================================== -->
+    <section id="fechamento" class="section-closing">
+        <div class="closing-overlay"></div>
+        <div class="closing-container">
+            
+            <div class="closing-left">
+                <h2 class="closing-headline">
+                    O próximo passo.<br>
+                    A decisão certa.
+                </h2>
+                
+                <div class="closing-divider"></div>
+                
+                <p class="closing-text">
+                    Descubra uma forma mais exclusiva e pessoal de encontrar o seu imóvel. Cada detalhe é pensado para que você foque no que realmente importa: os momentos inesquecíveis que viverá nele.
+                </p>
+
+                <div class="closing-ctas">
+                    <a href="#" class="closing-cta-primary" id="final-whatsapp-btn" target="_blank" rel="noopener noreferrer">
+                        Começar uma conversa <span class="arrow">&rarr;</span>
+                    </a>
+                </div>
+
+                <div class="closing-features-wrapper">
+                    <div class="closing-features-title">FEITO PARA QUEM EXIGE EXCELÊNCIA EM CADA DETALHE</div>
+                    <div class="closing-features-list">
+                        <div class="feature-item"><span class="feature-icon">🏠</span> Comprar</div>
+                        <div class="feature-item"><span class="feature-icon">🤝</span> Vender</div>
+                        <div class="feature-item"><span class="feature-icon">📈</span> Investir</div>
+                        <div class="feature-item"><span class="feature-icon">⭐</span> Exclusivos</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Assinatura / Footer Inferior -->
+        <footer class="closing-footer-bottom">
+            <span id="copyright-display">&copy; 2026 level up agency. Todos os direitos reservados.</span>
+        </footer>
     </section>
 
     <!-- BIBLIOTECAS VIA CDN -->
@@ -605,249 +631,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
     <script src="https://unpkg.com/split-type"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
-    <script>
-        gsap.registerPlugin(ScrollTrigger);
-
-        // ==========================================
-        // 1. CONFIGURAÇÃO SMOOTH SCROLLING (LENIS)
-        // ==========================================
-        const lenis = new Lenis({
-            lerp: 0.07,
-            smoothWheel: true,
-            orientation: 'vertical',
-        });
-
-        lenis.on('scroll', ScrollTrigger.update);
-
-        gsap.ticker.add((time) => {
-            lenis.raf(time * 1000);
-        });
-        gsap.ticker.lagSmoothing(0);
-
-        // ==========================================
-        // 2. SELEÇÃO DE ELEMENTOS E PREPARAÇÃO
-        // ==========================================
-        const loader = document.getElementById('loader');
-        const canvas = document.getElementById('hero-canvas');
-        const context = canvas.getContext('2d');
-
-        const splitLettering = new SplitType('.main-lettering', { 
-            types: 'lines, chars',
-            lineClass: 'split-line',
-            charClass: 'split-char'
-        });
-        gsap.set(splitLettering.chars, { opacity: 0, y: 50 });
-
-        let isInitialized = false;
-
-        // ==========================================
-        // 3. SETUP DA SEQUÊNCIA DE IMAGENS (CANVAS)
-        // ==========================================
-        /*
-          INSTRUÇÕES DE EXPORTAÇÃO PARA O USUÁRIO:
-          1. Abra seu vídeo no Premiere/After Effects/Media Encoder.
-          2. Exporte como "JPEG Sequence".
-          3. Crie uma pasta `frames` dentro da sua pasta `midea` atual.
-          4. Certifique-se de que o nome fique como: frame_0001.jpg, frame_0002.jpg ...
-          5. Ajuste o frameCount abaixo para a quantidade exata de imagens exportadas.
-        */
-
-        const frameCount = 50; // Altere isso para o número total de frames que você exportou
-        const currentFrame = index => (
-            `midea/frames/frame-001 (${index + 1}).jpg` // Padrão baseado nas imagens que você gerou
-        );
-
-        const images = [];
-        const frames = { frame: 0 };
-
-        // Define a resolução real da sua imagem. (Ex: Full HD)
-        // O CSS "object-fit: cover" cuidará para redimensionar corretamente sem distorcer.
-        canvas.width = 1920;
-        canvas.height = 1080;
-
-        let loadedImages = 0;
-
-        for (let i = 0; i < frameCount; i++) {
-            const img = new Image();
-            img.src = currentFrame(i);
-
-            img.onload = () => {
-                loadedImages++;
-                // Quando a primeira imagem carregar, já desenha ela na tela.
-                if (i === 0) renderFrame();
-
-                // Libera a página quando carregar uma boa quantidade de imagens (ex: 20%)
-                // Isso evita que o usuário espere 150 imagens antes de ver o site
-                if (loadedImages === Math.floor(frameCount * 0.2)) {
-                    initCinematicExperience();
-                }
-            };
-
-            img.onerror = () => {
-                loadedImages++;
-                // Proteção: Se a imagem não for encontrada, tentamos prosseguir de qualquer forma
-                if (loadedImages === Math.floor(frameCount * 0.2)) {
-                    initCinematicExperience();
-                }
-            };
-            images.push(img);
-        }
-
-        // Função responsável por desenhar a imagem atual no Canvas
-        function renderFrame() {
-            if (images[frames.frame] && images[frames.frame].complete && images[frames.frame].naturalWidth !== 0) {
-                context.clearRect(0, 0, canvas.width, canvas.height);
-                context.drawImage(images[frames.frame], 0, 0, canvas.width, canvas.height);
-            }
-        }
-
-        // ==========================================
-        // 4. INICIALIZAÇÃO DA NARRATIVA & SCROLL
-        // ==========================================
-        function initCinematicExperience() {
-            if (isInitialized) return;
-            isInitialized = true;
-
-            const tlIntro = gsap.timeline();
-
-            // Esconde loader
-            tlIntro.to(loader, {
-                opacity: 0,
-                duration: 1.2,
-                ease: 'power2.inOut',
-                onComplete: () => loader.style.display = 'none'
-            });
-
-            // Aparece elementos do header
-            tlIntro.to('.header-logo, .header-menu-item', {
-                opacity: 1,
-                duration: 1,
-                stagger: 0.1,
-                ease: 'power2.out'
-            }, "-=0.5");
-
-            // Aparece o lettering
-            tlIntro.to(splitLettering.chars, {
-                y: 0,
-                opacity: 1,
-                duration: 1.2,
-                stagger: 0.015,
-                ease: 'power4.out'
-            }, "-=0.8");
-
-            // Aparece CTA e Realtor Info
-            tlIntro.to('.cta-container, .realtor-info', {
-                opacity: 1,
-                y: 0,
-                duration: 1,
-                stagger: 0.2,
-                ease: 'power2.out'
-            }, "-=0.6");
-
-            gsap.fromTo('.cta-container, .realtor-info',
-                { y: 20 },
-                { y: 0, duration: 1, ease: 'power2.out', stagger: 0.2, delay: 1.2 }
-            );
-
-            // Indicador de Scroll
-            tlIntro.to('.scroll-indicator', {
-                opacity: 1,
-                duration: 1,
-                ease: 'power2.out'
-            }, "-=0.4");
-
-
-            // ATO 2 - O SCROLL ANIMA O CANVAS
-            const tlScroll = gsap.timeline({
-                scrollTrigger: {
-                    trigger: "#hero-scroll-container",
-                    start: "top top",
-                    end: "bottom bottom",
-                    scrub: 0.5, // Suaviza discretamente o frame do Canvas
-                }
-            });
-
-            // SCROLL -> FRAME DO CANVAS
-            tlScroll.to(frames, {
-                frame: frameCount - 1,
-                snap: "frame", // Garante que será um número inteiro para puxar no array
-                ease: "none",
-                duration: 1, // Duração controlada pelo scrollTrigger
-                onUpdate: renderFrame
-            }, 0);
-
-            // Desaparece indicador de scroll
-            tlScroll.to('.scroll-indicator', {
-                opacity: 0,
-                y: 20,
-                duration: 0.1
-            }, 0);
-
-            // Escala sutil do Canvas (parallax)
-            tlScroll.to(canvas, {
-                scale: 1,
-                ease: "none",
-                duration: 1
-            }, 0);
-
-            // Lettering: sobe ligeiramente e desaparece gradualmente na segunda metade do scroll
-            tlScroll.to('.lettering-container', {
-                y: -100,
-                opacity: 0,
-                ease: "power2.inOut",
-                duration: 0.7
-            }, 0.2);
-
-            // Realtor info: parallax com velocidade diferente
-            tlScroll.to('.realtor-info', {
-                y: -80,
-                ease: "none",
-                duration: 1
-            }, 0);
-
-            // CTA ganha destaque no ATO 3, movendo levemente
-            tlScroll.to('.cta-container', {
-                y: -20,
-                ease: "none",
-                duration: 1
-            }, 0);
-        }
-
-        // Fallback de Segurança: Inicia a animação de qualquer forma após 4 segundos.
-        // Se as imagens não existirem ou demorarem muito, a página não fica presa no loader.
-        setTimeout(() => {
-            if (!isInitialized) {
-                document.getElementById('setup-msg').innerText = "Imagens não localizadas. Exibindo página em modo fallback...";
-                setTimeout(initCinematicExperience, 1000);
-            }
-        }, 4000);
-
-        // ==========================================
-        // 5. ANIMAÇÕES DA SEGUNDA DOBRA (CURADORIA)
-        // ==========================================
-        const curadoriaTl = gsap.timeline({
-            scrollTrigger: {
-                trigger: '#curadoria',
-                start: 'top 85%',
-                end: 'bottom 15%',
-                scrub: true
-            }
-        });
-
-        // Fade in ao entrar
-        curadoriaTl.fromTo('.curadoria-container', 
-            { opacity: 0, y: 50 }, 
-            { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }
-        )
-        // Pequena pausa (fica visível enquanto rola o centro da tela)
-        .to({}, {duration: 1})
-        // Fade out ao sair
-        .to('.curadoria-container', 
-            { opacity: 0, y: -50, duration: 1, ease: 'power2.in' }
-        );
-
-    </script>
+    <script src="assets/js/main.js"></script>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </body>
 
 </html>

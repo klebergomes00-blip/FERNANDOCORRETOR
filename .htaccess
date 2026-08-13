@@ -1,0 +1,19 @@
+<IfModule mod_headers.c>
+    # Prevenir que o site seja aberto em iframes (protege contra Clickjacking)
+    Header always set X-Frame-Options "DENY"
+
+    # Prevenir ataques MIME-sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # HSTS (Forcar HTTPS)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    # Politica de Referenciador
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Content Security Policy (basico)
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; font-src 'self' data:; img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self';"
+
+    # Politica de Permissoes
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
