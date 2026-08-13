@@ -1,0 +1,499 @@
+﻿<!DOCTYPE html>
+<html class="w-mod-js w-mod-ix" translate="no">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Akrivos Real Estate - Design System</title>
+  <meta name="description" content="Living design system and pattern library for Akrivos Real Estate."/>
+  <link href="assets/965cac1a6ff18ae4_eleniakrivosrealestate.8c6ff64.css" rel="stylesheet" type="text/css"/>
+  <link href="assets/3c23dbf62c0fbbf2_63e53d62e031477fe2cef7d6_favic.png" rel="shortcut icon" type="image/x-icon"/>
+  <style>
+    .ds-nav{position:fixed;top:0;left:0;right:0;z-index:9999;background-color:var(--midnight-blue);border-bottom:1px solid #ffffff29;display:flex;align-items:center;padding:0 5em;height:3.5em;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;}
+    .ds-nav::-webkit-scrollbar{display:none;}
+    .ds-nav a{color:var(--white);text-decoration:none;text-transform:uppercase;font-family:Generalsans,sans-serif;font-size:.75em;font-weight:500;letter-spacing:-.02vw;white-space:nowrap;padding:0 1.25em;opacity:.7;transition:opacity .3s;line-height:3.5em;border-right:1px solid #ffffff14;}
+    .ds-nav a:hover{opacity:1;}
+    .ds-section{scroll-margin-top:4em;padding-top:8em;padding-bottom:8em;border-bottom:1px solid #ffffff14;}
+    .ds-section-label{letter-spacing:-.02vw;text-transform:uppercase;font-size:.75em;font-weight:500;color:#fff9;margin-bottom:3em;display:flex;align-items:center;gap:.75em;}
+    .ds-section-label::after{content:'';flex:1;height:1px;background:#ffffff29;}
+    .ds-label{color:#fff6;font-size:.75em;font-weight:500;letter-spacing:-.02vw;text-transform:uppercase;margin-bottom:.5em;font-family:Generalsans,sans-serif;}
+    .ds-spec{color:#ffffff60;font-size:.7em;font-weight:400;letter-spacing:-.01vw;font-family:Generalsans,sans-serif;white-space:nowrap;}
+    .ds-type-row{display:flex;align-items:baseline;justify-content:space-between;padding:1.5em 0;border-bottom:1px solid #ffffff14;gap:2em;}
+    .ds-type-row:last-child{border-bottom:none;}
+    .ds-type-meta{min-width:12em;flex-shrink:0;}
+    .ds-type-preview{flex:1;}
+    .ds-type-spec{text-align:right;flex-shrink:0;}
+    .ds-color-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:2em;}
+    .ds-swatch{height:5em;border-radius:.25em;margin-bottom:.75em;}
+    .ds-states-row{display:flex;gap:2em;flex-wrap:wrap;align-items:flex-start;}
+    .ds-state-item{display:flex;flex-direction:column;align-items:flex-start;gap:.75em;}
+    .ds-layout-frame{border:1px solid #ffffff14;border-radius:.25em;overflow:hidden;margin-bottom:2em;}
+    .ds-layout-label{background:#ffffff08;border-bottom:1px solid #ffffff14;padding:.5em 1em;font-size:.75em;font-weight:500;letter-spacing:-.02vw;text-transform:uppercase;color:#fff6;font-family:Generalsans,sans-serif;}
+    .ds-layout-body{padding:3em 5em;}
+    .ds-motion-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(18em,1fr));gap:2em;}
+    .ds-motion-card{border:1px solid #ffffff14;padding:2em;border-radius:.25em;min-height:10em;display:flex;flex-direction:column;justify-content:flex-end;gap:1em;}
+    .ds-icon-grid{display:flex;flex-wrap:wrap;gap:3em;}
+    .ds-icon-item{display:flex;flex-direction:column;align-items:center;gap:.75em;}
+    @keyframes ds-slide-up{from{transform:translate3d(0px,60%,0px);opacity:0;}to{transform:translate3d(0px,0%,0px);opacity:1;}}
+    @keyframes ds-scale-in{from{transform:scale3d(0,0,1);}to{transform:scale3d(1,1,1);}}
+    @keyframes ds-img-zoom{from{transform:scale3d(1.4,1.4,1);}to{transform:scale3d(1,1,1);}}
+    @keyframes ds-expand-x{from{transform:scale3d(0,1,1);}to{transform:scale3d(1,1,1);}}
+    .ds-demo-play .anim-slide-up{animation:ds-slide-up .8s cubic-bezier(.25,.46,.45,.94) both;}
+    .ds-demo-play .anim-scale-in{animation:ds-scale-in .5s cubic-bezier(.25,.46,.45,.94) both;}
+    .ds-demo-play .anim-img-zoom{animation:ds-img-zoom 1s cubic-bezier(.25,.46,.45,.94) both;}
+    .ds-demo-play .anim-expand-x{animation:ds-expand-x .5s cubic-bezier(.25,.46,.45,.94) both;}
+    .ds-demo-nav-logo{transition:opacity .3s;}
+    .ds-demo-nav-logo:hover{opacity:.6;}
+    .ds-button-hover-demo .button-icon-bg{transform:scale3d(0,0,1);transition:transform .4s cubic-bezier(.25,.46,.45,.94);}
+    .ds-button-hover-demo:hover .button-icon-bg{transform:scale3d(1,1,1);}
+    .ds-button-hover-demo .button-icon,.ds-button-hover-demo .button-label-wrapper{transform:translate3d(-2em,0px,0px);transition:transform .4s cubic-bezier(.25,.46,.45,.94);}
+    .ds-button-hover-demo:hover .button-icon,.ds-button-hover-demo:hover .button-label-wrapper{transform:translate3d(0px,0px,0px);}
+    .ds-nav-link-hover{display:flex;flex-direction:column;}
+    .ds-nav-link-hover .line.nav-link{transform:scale3d(0,1,1);transform-origin:0%;transition:transform .3s ease;}
+    .ds-nav-link-hover:hover .line.nav-link{transform:scale3d(1,1,1);}
+    .ds-replay-btn{background:#ffffff14;border:1px solid #ffffff29;color:var(--white);border-radius:100vw;padding:.5em 1.25em;font-size:.75em;font-weight:500;letter-spacing:-.02vw;text-transform:uppercase;cursor:pointer;font-family:Generalsans,sans-serif;transition:background .3s;}
+    .ds-replay-btn:hover{background:#ffffff29;}
+  </style>
+</head>
+<body class="body">
+
+<nav class="ds-nav">
+  <a href="#s0">0 Hero</a>
+  <a href="#s1">1 Typography</a>
+  <a href="#s2">2 Colors</a>
+  <a href="#s3">3 Components</a>
+  <a href="#s4">4 Layout</a>
+  <a href="#s5">5 Motion</a>
+  <a href="#s6">6 Icons</a>
+</nav>
+
+<div class="page-wrapper">
+
+<!-- 0: HERO -->
+<section id="s0">
+<div class="home-hero-section" style="padding-top:calc(4em + 3.5em);">
+  <div class="home-hero-img-wrapper" style="transform:translate3d(0px,0vh,0px) scale3d(1,1,1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg,0deg);transform-style:preserve-3d;">
+    <div class="home-hero-img-container" style="width:100vw;height:100vh;">
+      <img alt="" class="home-hero-img" loading="eager" sizes="100vw"
+        src="assets/de0eca22c6773795_63e7bd8354ac2e2ff06b0611_63dc1.webp"
+        srcset="assets/d6dfb47b75d921ff_63e7bd8354ac2e2ff06b0611_63dc1.webp 500w,assets/927f2f83e4d713f9_63e7bd8354ac2e2ff06b0611_63dc1.webp 800w,assets/f8db211a27d57896_63e7bd8354ac2e2ff06b0611_63dc1.webp 1080w,assets/ad8f83bf7c7983f0_63e7bd8354ac2e2ff06b0611_63dc1.webp 1600w,assets/de0eca22c6773795_63e7bd8354ac2e2ff06b0611_63dc1.webp 1920w"
+        style="width:100vw;height:100vh;"/>
+      <div class="hero-img-overlay" style="opacity:1;"></div>
+    </div>
+  </div>
+  <div class="home-hero-content-wrapper">
+    <div class="home-hero-right-content">
+      <h1 class="title-large div-hide text-align-center-mobile-l">
+        <span class="span-text---pad-adjust _1" style="opacity:1;transform:translate3d(0px,0%,0px) scale3d(1,1,1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg,0deg);transform-style:preserve-3d;">Design System &amp; Pattern Library</span>
+      </h1>
+    </div>
+    <div class="home-hero-left-content">
+      <div class="president-wrapper">
+        <div class="face-img-wrapper" style="opacity:1;">
+          <img alt="" class="face-img" height="352" loading="eager" src="assets/f4c18ddba06677c7_65396cd04054e07973e71a62_648a2.webp" width="362"/>
+        </div>
+        <div>
+          <p class="text-color-white div-hide text-align-center-mobile-l bold">
+            <span class="span-line _1" style="transform:translate3d(0px,0%,0px) scale3d(1,1,1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg,0deg);opacity:1;transform-style:preserve-3d;">Akrivos Real Estate</span>
+          </p>
+        </div>
+      </div>
+      <p class="text-color-white div-hide text-align-center-mobile-l">
+        <span class="span-line _1" style="transform:translate3d(0px,0%,0px) scale3d(1,1,1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg,0deg);opacity:1;transform-style:preserve-3d;">Every token, component, and motion principle documented in one reference page.</span>
+      </p>
+    </div>
+  </div>
+  <div class="home-hero-button-wrapper" style="transform:translate3d(0px,0%,0px) scale3d(1,1,1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg,0deg);opacity:1;transform-style:preserve-3d;">
+    <a class="button w-inline-block" href="#s1">
+      <div class="button-icon-wrapper">
+        <div class="button-icon-bg" style="transform:translate3d(0px,0px,0px) scale3d(0,0,1);transform-style:preserve-3d;"></div>
+        <img alt="" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg" style="transform:translate3d(-2em,0px,0px);transform-style:preserve-3d;"/>
+      </div>
+      <div class="button-label-wrapper" style="transform:translate3d(-2em,0px,0px);transform-style:preserve-3d;">
+        <div class="button-label white">Explore the design system</div>
+        <div class="button-line"></div>
+      </div>
+    </a>
+  </div>
+</div>
+</section>
+<!-- 1: TYPOGRAPHY -->
+<section id="s1" class="ds-section">
+<div class="default-wrapper">
+<div class="ds-section-label">01 - Typography</div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">H1 / Title XLarge</div><div class="ds-spec">Oranienbaum - 10em - 100% lh - -0.6vw ls - uppercase</div></div><div class="ds-type-preview div-hide" style="overflow:hidden;"><h1 style="font-size:4em;margin:0;">Akrivos</h1></div><div class="ds-type-spec ds-spec">10em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">H2 / Title Large</div><div class="ds-spec">Oranienbaum - 8.75em - 100% lh - -0.55vw ls</div></div><div class="ds-type-preview div-hide" style="overflow:hidden;"><h2 style="margin:0;">Exclusive Real Estate</h2></div><div class="ds-type-spec ds-spec">8.75em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">H3 / Title Medium</div><div class="ds-spec">Oranienbaum - 7.5em - 100% lh - -0.5vw ls</div></div><div class="ds-type-preview div-hide" style="overflow:hidden;"><h3 style="margin:0;">Investments</h3></div><div class="ds-type-spec ds-spec">7.5em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">H4</div><div class="ds-spec">Oranienbaum - 6.25em - 100% lh - -0.4vw ls</div></div><div class="ds-type-preview div-hide" style="overflow:hidden;"><h4 style="margin:0;">Montreal Boutique</h4></div><div class="ds-type-spec ds-spec">6.25em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">H5</div><div class="ds-spec">Oranienbaum - 4.4em - 100% lh - -0.3vw ls</div></div><div class="ds-type-preview div-hide" style="overflow:hidden;"><h5 style="margin:0;">Property Portfolio</h5></div><div class="ds-type-spec ds-spec">4.4em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">H6</div><div class="ds-spec">Oranienbaum - 3.75em - 100% lh - -0.2vw ls</div></div><div class="ds-type-preview div-hide" style="overflow:hidden;"><h6 style="margin:0;">Remax Quebec</h6></div><div class="ds-type-spec ds-spec">3.75em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">Bold L - Service Name</div><div class="ds-spec">Generalsans - 2.75em - 100% lh - weight 400</div></div><div class="ds-type-preview"><div class="service-name-text-style">Buyer Representation</div></div><div class="ds-type-spec ds-spec">2.75em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">Bold M - Article Title</div><div class="ds-spec">Generalsans - 1.75em - 100% lh - weight 400</div></div><div class="ds-type-preview"><div class="article-item-title-text-style">Market Update: Spring 2024</div></div><div class="ds-type-spec ds-spec">1.75em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">Intro Text Style</div><div class="ds-spec">Oranienbaum - 7.4em - 100% lh - -0.65vw ls - midnight-blue</div></div><div class="ds-type-preview div-hide" style="overflow:hidden;background:white;padding:.25em .5em;"><div class="intro-text-style">We invest the right way.</div></div><div class="ds-type-spec ds-spec">7.4em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">Regular L - Text Size Large</div><div class="ds-spec">Generalsans - 1.5em - 120% lh - -0.05vw ls</div></div><div class="ds-type-preview"><p class="text-size-large line-height-120" style="margin:0;">Boutique investment realtors uniquely positioned in acquisitions.</p></div><div class="ds-type-spec ds-spec">1.5em / 120%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">Regular M - Paragraph</div><div class="ds-spec">Generalsans - 1.25em - 140% lh - -0.01vw ls</div></div><div class="ds-type-preview"><p style="margin:0;">Explore exclusive properties, expert guidance, and unmatched service.</p></div><div class="ds-type-spec ds-spec">1.25em / 140%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">Regular S - Info Text</div><div class="ds-spec">Generalsans - 1em - 100% lh - weight 500 - uppercase</div></div><div class="ds-type-preview"><div class="info-text-style">Residential - 3 Beds - Montreal</div></div><div class="ds-type-spec ds-spec">1em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">Overline / Text XSmall</div><div class="ds-spec">Generalsans - 0.75em - 100% lh - weight 500 - uppercase</div></div><div class="ds-type-preview"><div class="overline-text">Recent Opportunity - Vacation Homes</div></div><div class="ds-type-spec ds-spec">0.75em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">Testimonial Name</div><div class="ds-spec">Oranienbaum - 1.25em - 100% lh - weight 400</div></div><div class="ds-type-preview"><div class="testimonial-name-text-style" style="color:var(--white);">Sophie Tremblay</div></div><div class="ds-type-spec ds-spec">1.25em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">Contact Callout</div><div class="ds-spec">Oranienbaum - 10em - 100% lh - -0.65vw ls - midnight-blue on white</div></div><div class="ds-type-preview div-hide" style="overflow:hidden;background:white;padding:.15em .5em;"><div class="contact-callout-text-style" style="font-size:3em;">Ready to invest?</div></div><div class="ds-type-spec ds-spec">10em / 100%</div></div>
+
+<div class="ds-type-row"><div class="ds-type-meta"><div class="ds-label">Testimonial Body</div><div class="ds-spec">Generalsans - 1.5em - 140% lh - -0.03vw ls - midnight-blue</div></div><div class="ds-type-preview" style="background:white;padding:.75em 1em;max-width:36em;"><div class="testimonial-text-style">"Working with Akrivos Real Estate was exceptional."</div></div><div class="ds-type-spec ds-spec">1.5em / 140%</div></div>
+
+</div></section>
+
+<!-- 2: COLORS -->
+<section id="s2" class="ds-section">
+<div class="default-wrapper">
+<div class="ds-section-label">02 - Colors and Surfaces</div>
+
+<div class="ds-label" style="margin-bottom:1.5em;">Brand Palette</div>
+<div class="ds-color-grid" style="margin-bottom:4em;">
+  <div><div class="ds-swatch" style="background:#142b80;border:1px solid #ffffff29;"></div><div class="ds-label">Royal Blue</div><div class="ds-spec">--royal-blue - #142b80 - Page background</div></div>
+  <div><div class="ds-swatch" style="background:#123524;"></div><div class="ds-label">Midnight Blue</div><div class="ds-spec">--midnight-blue - #123524 - Cards, footer, dark sections</div></div>
+  <div><div class="ds-swatch" style="background:#ffffff;"></div><div class="ds-label">White</div><div class="ds-spec">--white - #ffffff - Primary text on dark</div></div>
+  <div><div class="ds-swatch" style="background:#ffffff99;border:1px solid #ffffff14;"></div><div class="ds-label">White 60</div><div class="ds-spec">--white-60 - rgba(255,255,255,0.6) - Body text</div></div>
+  <div><div class="ds-swatch" style="background:#4d85691a;border:1px solid #ffffff14;"></div><div class="ds-label">Sea Green</div><div class="ds-spec">--sea-green - rgba(77,133,105,.1) - Input bg blue variant</div></div>
+</div>
+
+<div class="ds-label" style="margin-bottom:1.5em;">Surfaces and Backgrounds</div>
+<div class="ds-color-grid" style="margin-bottom:4em;">
+  <div><div class="ds-swatch" style="background:#142b80;border:1px solid #ffffff29;"></div><div class="ds-label">Page BG</div><div class="ds-spec">var(--royal-blue)</div></div>
+  <div><div class="ds-swatch" style="background:#123524;"></div><div class="ds-label">Section Dark</div><div class="ds-spec">var(--midnight-blue) - Featured properties, footer</div></div>
+  <div><div class="ds-swatch" style="background:#ffffff;"></div><div class="ds-label">Section Light</div><div class="ds-spec">#fff - Intro section, contact callout</div></div>
+  <div><div class="ds-swatch" style="background:#ffffff14;border:1px solid #ffffff14;"></div><div class="ds-label">Glass Surface</div><div class="ds-spec">rgba(255,255,255,.08) + backdrop-filter:blur(60px)</div></div>
+  <div><div class="ds-swatch" style="background:#00000014;border:1px solid #ffffff14;"></div><div class="ds-label">Tag BG</div><div class="ds-spec">rgba(0,0,0,.08) + backdrop-filter:blur(60px)</div></div>
+</div>
+
+<div class="ds-label" style="margin-bottom:1.5em;">Borders and Dividers</div>
+<div style="display:flex;flex-direction:column;gap:1.5em;margin-bottom:4em;">
+  <div><div class="ds-spec" style="margin-bottom:.5em;">.line.white-16 - rgba(255,255,255,.16)</div><div class="line white-16"></div></div>
+  <div><div class="ds-spec" style="margin-bottom:.5em;">.line.in-footer - margin 3.5em top and bottom</div><div class="line in-footer"></div></div>
+  <div><div class="ds-spec" style="margin-bottom:.5em;">.line.nav-link - var(--midnight-blue) - 0.125em height</div><div class="line nav-link" style="transform:none;width:8em;"></div></div>
+  <div><div class="ds-spec" style="margin-bottom:.5em;">.button-line - #fff - 0.125em height</div><div class="button-line" style="width:8em;transform:none;"></div></div>
+  <div><div class="ds-spec" style="margin-bottom:.5em;">.contact-callout-line - var(--midnight-blue) - 0.5em height</div><div class="contact-callout-line" style="width:8em;"></div></div>
+</div>
+
+<div class="ds-label" style="margin-bottom:1.5em;">Overlays</div>
+<div class="ds-color-grid">
+  <div><div class="ds-swatch" style="background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 100%);"></div><div class="ds-label">Hero Image Overlay</div><div class="ds-spec">.hero-img-overlay - linear-gradient transparent to dark</div></div>
+  <div><div class="ds-swatch" style="background:rgba(20,43,128,.35);"></div><div class="ds-label">Nav Featured Overlay</div><div class="ds-spec">.nav-featured-project-img-overlay - on nav property image</div></div>
+</div>
+
+</div></section>
+
+<!-- 3: COMPONENTS -->
+<section id="s3" class="ds-section">
+<div class="default-wrapper">
+<div class="ds-section-label">03 - UI Components</div>
+
+<div class="ds-label" style="margin-bottom:2em;">Buttons</div>
+<div class="ds-states-row" style="margin-bottom:5em;">
+  <div class="ds-state-item">
+    <div class="ds-spec">Default - white label</div>
+    <a class="button w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label white">See opportunities</div><div class="button-line"></div></div></a>
+  </div>
+  <div class="ds-state-item">
+    <div class="ds-spec">.button.blue on white bg</div>
+    <div style="background:#fff;padding:1em;border-radius:.25em;">
+      <a class="button blue w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg blue"></div><img alt="" class="button-icon" src="assets/c7b329f30c3efca5_63e52ed4aaca246bd5b34016_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label">View property</div><div class="button-line blue"></div></div></a>
+    </div>
+  </div>
+  <div class="ds-state-item">
+    <div class="ds-spec">.button.nav-opened on white</div>
+    <div style="background:#fff;padding:1em;border-radius:.25em;">
+      <a class="button nav-opened w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg blue"></div><img alt="" class="button-icon" src="assets/72d56544ffbc11e8_63dbc849e33ce368d3769016_arrow.svg"/></div><div class="button-label-wrapper"><div class="button-label-2">discover</div><div class="button-line blue"></div></div></a>
+    </div>
+  </div>
+  <div class="ds-state-item">
+    <div class="ds-spec">Round CTA .property-item-button-wrap</div>
+    <div style="position:relative;width:8em;height:8em;display:flex;justify-content:center;align-items:center;"><div class="property-item-button-bg" style="position:absolute;inset:0%;border-radius:100vw;background:var(--midnight-blue);"></div><div style="position:relative;"><div class="button-text">Discover</div></div></div>
+  </div>
+</div>
+
+<div class="ds-label" style="margin-bottom:2em;">Tags and Badges</div>
+<div class="ds-states-row" style="margin-bottom:5em;">
+  <div class="ds-state-item"><div class="ds-spec">.tag-text-style._1</div><div class="tag-text-style _1">New Condos</div></div>
+  <div class="ds-state-item"><div class="ds-spec">.tag-text-style._2</div><div class="tag-text-style _2">Multi-Family</div></div>
+  <div class="ds-state-item"><div class="ds-spec">.tag-text-style._3</div><div class="tag-text-style _3">Off-Market</div></div>
+</div>
+
+<div class="ds-label" style="margin-bottom:2em;">Overlines</div>
+<div class="ds-states-row" style="margin-bottom:5em;">
+  <div class="ds-state-item"><div class="ds-spec">White on dark</div><div class="overline-wrapper"><div class="overline-chip"></div><div class="overline-text">Recent Opportunity</div></div></div>
+  <div class="ds-state-item"><div class="ds-spec">Blue on white (.overline-chip.blue + .is-blue)</div><div style="background:white;padding:.75em;border-radius:.25em;"><div class="overline-wrapper"><div class="overline-chip blue"></div><div class="overline-text is-blue">Services</div></div></div></div>
+</div>
+
+<div class="ds-label" style="margin-bottom:2em;">Form Inputs</div>
+<div class="ds-states-row" style="margin-bottom:4em;flex-wrap:wrap;gap:3em;">
+  <div class="ds-state-item" style="min-width:20em;"><div class="ds-spec">Default .text-field-default</div><input class="text-field-default w-input" type="text" placeholder="Your full name" style="width:20em;"/></div>
+  <div class="ds-state-item" style="min-width:20em;"><div class="ds-spec">Focus state</div><input class="text-field-default w-input" type="text" placeholder="Email address" style="width:20em;border:1px solid var(--white);"/></div>
+  <div class="ds-state-item" style="min-width:20em;"><div class="ds-spec">Textarea .text-field-default.textarea</div><textarea class="text-field-default textarea w-input" placeholder="Your message..." style="width:20em;"></textarea></div>
+  <div class="ds-state-item" style="min-width:20em;"><div class="ds-spec">.text-field-default.is-blue on white</div><div style="background:#fff;padding:1em;border-radius:.25em;"><input class="text-field-default is-blue w-input" type="text" placeholder="Full name" style="width:18em;"/></div></div>
+</div>
+
+<div class="ds-label" style="margin-bottom:2em;">Form Buttons</div>
+<div class="ds-states-row" style="margin-bottom:5em;">
+  <div class="ds-state-item"><div class="ds-spec">Default .form-button</div><input class="form-button w-button" type="submit" value="Send Message"/></div>
+  <div class="ds-state-item"><div class="ds-spec">Blue variant on white</div><div style="background:#fff;padding:1em;border-radius:.25em;display:inline-block;"><input class="form-button contact-form-var is-blue w-button" type="submit" value="Schedule a call"/></div></div>
+</div>
+
+<div class="ds-label" style="margin-bottom:2em;">Testimonial Slide Card</div>
+<div style="margin-bottom:5em;max-width:48em;">
+  <div class="slide">
+    <img alt="" class="slide-icon" src="assets/7d4e7a836dd1184b_63e52e2b7692a415cf1e858b_63dbc.svg"/>
+    <p class="testimonial-text-style">"Working with Akrivos Real Estate was an exceptional experience. Their market knowledge and network opened doors we never imagined possible."</p>
+    <div class="testimonial-profile-wrapper">
+      <img alt="" class="testimonial-photo" src="assets/f4c18ddba06677c7_65396cd04054e07973e71a62_648a2.webp"/>
+      <div class="testimonial-infos-wrapper">
+        <div class="testimonial-name-text-style">Marc Lefebvre</div>
+        <div class="testimonial-job-text-style">Investor, Montreal</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ds-label" style="margin-bottom:2em;">Article News Item</div>
+<div style="margin-bottom:5em;max-width:36em;">
+  <div class="article-item">
+    <div class="article-item-content-wrapper">
+      <div class="article-item-infos-wrapper"><div class="info-text-style">August 2024</div><div class="cms-item-chip"></div><div class="info-text-style">Market Update</div></div>
+      <div class="article-item-title-wrapper"><div class="article-item-title-text-style">Montreal Real Estate Outlook: Investment Opportunities in 2024</div></div>
+      <p class="article-item-abstract-text-style">Discover where the savviest investors are placing their capital this season.</p>
+    </div>
+    <a class="button w-inline-block" href="#" onclick="return false;"><div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label white">Read article</div><div class="button-line"></div></div></a>
+  </div>
+</div>
+
+<div class="ds-label" style="margin-bottom:2em;">Service Item</div>
+<div style="margin-bottom:5em;max-width:40em;">
+  <div class="service-header-wrapper"><div class="service-name-text-style">Buyer Representation</div><div class="service-number-text-style">01</div></div>
+  <div class="line white-16"></div>
+  <div class="service-content-wrapper">
+    <p>We guide buyers through every step of the acquisition process, from sourcing off-market listings to closing negotiations with precision.</p>
+    <a class="button w-inline-block" href="#" onclick="return false;" style="margin-top:1em;"><div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="button-label-wrapper"><div class="button-label white">Learn more</div><div class="button-line"></div></div></a>
+  </div>
+</div>
+
+<div class="ds-label" style="margin-bottom:2em;">Navigation Bar</div>
+<div style="margin-bottom:5em;position:relative;height:5em;border:1px solid #ffffff14;border-radius:.25em;overflow:hidden;">
+  <nav class="nav" style="position:absolute;top:0;left:0;right:0;background-color:rgba(20,43,128,.92);padding-top:.75em;padding-bottom:.75em;">
+    <div class="nav-wrapper" style="margin-left:3em;margin-right:3em;">
+      <a class="nav-logo-wrapper w-inline-block" href="#" onclick="return false;" style="opacity:1;"><div class="akrivos-logo">AKRIVOS REAL ESTATE</div></a>
+      <div class="nav-burger-icon-wrapper"><div class="burger-icon-line-1"></div><div class="burger-icon-line-2"></div></div>
+    </div>
+  </nav>
+</div>
+
+<div class="ds-label" style="margin-bottom:2em;">Slider Controls</div>
+<div class="ds-states-row" style="margin-bottom:3em;">
+  <div class="ds-state-item"><div class="ds-spec">Left arrow .slider-arrow</div><div class="slider-arrow" style="position:relative;width:3.5vw;height:3.5vw;min-width:3em;min-height:3em;"><img alt="" class="slider-icon" src="assets/daab4ed81197cf41_63dbc849e33ce3bd9376901c_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div></div>
+  <div class="ds-state-item"><div class="ds-spec">Right arrow .slider-arrow</div><div class="slider-arrow" style="position:relative;width:3.5vw;height:3.5vw;min-width:3em;min-height:3em;"><img alt="" class="slider-icon" src="assets/23c449768d01c96e_63dbc849e33ce35d0276901b_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div></div>
+</div>
+
+</div></section>
+
+<!-- 4: LAYOUT -->
+<section id="s4" class="ds-section">
+<div class="default-wrapper">
+<div class="ds-section-label">04 - Layout and Spacing</div>
+
+<div class="ds-label" style="margin-bottom:.5em;">Default Wrapper</div>
+<div class="ds-spec" style="margin-bottom:3em;">width:100% - padding-left:5em - padding-right:5em - used on every major section</div>
+
+<div class="ds-label" style="margin-bottom:1.5em;">Spacing Scale</div>
+<div style="display:flex;flex-direction:column;gap:1em;margin-bottom:4em;">
+  <div style="display:flex;align-items:center;gap:2em;"><div class="ds-spec" style="width:15em;">.margin-bottom-xsmall - 0.5rem</div><div style="background:#ffffff29;height:1em;width:.5rem;min-width:.5rem;"></div></div>
+  <div style="display:flex;align-items:center;gap:2em;"><div class="ds-spec" style="width:15em;">.margin-bottom-small - 1rem</div><div style="background:#ffffff29;height:1em;width:1rem;min-width:1rem;"></div></div>
+  <div style="display:flex;align-items:center;gap:2em;"><div class="ds-spec" style="width:15em;">.margin-bottom-medium - 1.5rem</div><div style="background:#ffffff29;height:1em;width:1.5rem;min-width:1.5rem;"></div></div>
+  <div style="display:flex;align-items:center;gap:2em;"><div class="ds-spec" style="width:15em;">.margin-bottom-large - 2rem</div><div style="background:#ffffff29;height:1em;width:2rem;min-width:2rem;"></div></div>
+  <div style="display:flex;align-items:center;gap:2em;"><div class="ds-spec" style="width:15em;">.margin-bottom-huge - 4rem</div><div style="background:#ffffff29;height:1em;width:4rem;min-width:4rem;"></div></div>
+  <div style="display:flex;align-items:center;gap:2em;"><div class="ds-spec" style="width:15em;">Section padding - 10em top and bottom</div><div style="background:#ffffff29;height:1em;width:10em;min-width:10em;"></div></div>
+</div>
+
+<div class="ds-label" style="margin-bottom:.5em;">Pattern A - Hero Split (space-between)</div>
+<div class="ds-spec" style="margin-bottom:1.5em;">flex - justify-content:space-between - align-items:flex-end - right 70% - left 25%</div>
+<div class="ds-layout-frame"><div class="ds-layout-label">Home Hero Layout</div><div class="ds-layout-body" style="min-height:22em;display:flex;align-items:flex-end;justify-content:space-between;gap:2em;background:linear-gradient(135deg,#142b80,#0d1f60);">
+  <div style="width:70%;border:1px dashed #ffffff29;padding:1.5em;"><div class="ds-spec">.home-hero-right-content - 70%</div><h2 style="margin:.5em 0 0;font-size:3em;opacity:.5;">Design System and Pattern Library</h2></div>
+  <div style="width:25%;border:1px dashed #ffffff29;padding:1.5em;display:flex;flex-direction:column;gap:1em;"><div class="ds-spec">.home-hero-left-content - 25%</div><div style="width:3em;height:3em;background:#ffffff14;border-radius:100%;"></div><p style="margin:0;font-size:.9em;opacity:.5;">Name and body copy</p></div>
+</div></div>
+
+<div class="ds-label" style="margin-bottom:.5em;">Pattern B - Services Grid</div>
+<div class="ds-spec" style="margin-bottom:1.5em;">.services-grid - grid-column-gap:16.125em - grid-row-gap:2em</div>
+<div class="ds-layout-frame"><div class="ds-layout-label">Services Grid (2 columns)</div><div class="ds-layout-body">
+  <div class="services-grid w-layout-grid" style="grid-template-columns:1fr 1fr;">
+    <div style="border:1px dashed #ffffff29;padding:1.5em;"><div class="service-header-wrapper"><div class="service-name-text-style" style="font-size:1.5em;">Buyer Rep</div><div class="service-number-text-style" style="font-size:1.5em;">01</div></div><div class="line white-16"></div></div>
+    <div style="border:1px dashed #ffffff29;padding:1.5em;"><div class="service-header-wrapper"><div class="service-name-text-style" style="font-size:1.5em;">Investments</div><div class="service-number-text-style" style="font-size:1.5em;">02</div></div><div class="line white-16"></div></div>
+  </div>
+</div></div>
+
+<div class="ds-label" style="margin-bottom:.5em;">Pattern C - Articles Grid (3 columns)</div>
+<div class="ds-spec" style="margin-bottom:1.5em;">.latest-articles-collection-list - grid-template-columns:1fr 1fr 1fr - grid-column-gap:2.5em</div>
+<div class="ds-layout-frame"><div class="ds-layout-label">Latest Articles Grid</div><div class="ds-layout-body">
+  <div class="latest-articles-collection-list">
+    <div style="border:1px dashed #ffffff29;padding:1.5em;min-height:12em;"><div class="info-text-style">Aug 2024</div><div class="article-item-title-text-style" style="margin-top:.75em;">Market Trends Q3</div></div>
+    <div style="border:1px dashed #ffffff29;padding:1.5em;min-height:12em;"><div class="info-text-style">Jul 2024</div><div class="article-item-title-text-style" style="margin-top:.75em;">Buying Off-Market</div></div>
+    <div style="border:1px dashed #ffffff29;padding:1.5em;min-height:12em;"><div class="info-text-style">Jun 2024</div><div class="article-item-title-text-style" style="margin-top:.75em;">Investment Guide 2024</div></div>
+  </div>
+</div></div>
+
+</div></section>
+
+<!-- 5: MOTION -->
+<section id="s5" class="ds-section">
+<div class="default-wrapper">
+<div class="ds-section-label">05 - Motion and Interaction</div>
+<div class="ds-motion-grid" style="margin-bottom:5em;">
+
+  <div class="ds-motion-card" id="demo-1">
+    <div class="ds-label">Text Entrance - translateY</div>
+    <div class="ds-spec" style="white-space:normal;margin-bottom:1em;">span.span-text---pad-adjust: translate3d(0,100%,0) to (0,0%,0) plus opacity 0 to 1. Easing: cubic-bezier(.25,.46,.45,.94) 0.8s</div>
+    <div style="overflow:hidden;min-height:2.5em;"><div class="anim-slide-up" style="font-family:Oranienbaum,serif;font-size:1.5em;font-weight:400;text-transform:uppercase;">Exclusive Investments</div></div>
+    <button class="ds-replay-btn" onclick="replayDemo('demo-1')">Replay</button>
+  </div>
+
+  <div class="ds-motion-card" id="demo-2">
+    <div class="ds-label">Overline Chip - scale(0,0) to (1,1)</div>
+    <div class="ds-spec" style="white-space:normal;margin-bottom:1em;">.overline-chip: scale3d(0,0,1) to (1,1,1). Easing: cubic-bezier(.25,.46,.45,.94) 0.5s</div>
+    <div class="overline-wrapper"><div class="overline-chip anim-scale-in"></div><div class="overline-text anim-slide-up" style="animation-delay:.15s;">Recent Opportunity</div></div>
+    <button class="ds-replay-btn" onclick="replayDemo('demo-2')">Replay</button>
+  </div>
+
+  <div class="ds-motion-card" id="demo-3">
+    <div class="ds-label">Image Entrance - scale(1.4) to (1)</div>
+    <div class="ds-spec" style="white-space:normal;margin-bottom:1em;">.home-hero-img and .nav-featured-property-img: scale3d(1.4,1.4,1) to (1,1,1) plus opacity 0 to 1. 0.8s</div>
+    <div style="overflow:hidden;height:7em;border-radius:.25em;"><img src="assets/927f2f83e4d713f9_63e7bd8354ac2e2ff06b0611_63dc1.webp" class="anim-img-zoom" alt="" style="object-fit:cover;width:100%;height:100%;display:block;"/></div>
+    <button class="ds-replay-btn" onclick="replayDemo('demo-3')">Replay</button>
+  </div>
+
+  <div class="ds-motion-card" id="demo-4">
+    <div class="ds-label">Nav BG - transparent to solid on scroll</div>
+    <div class="ds-spec" style="white-space:normal;margin-bottom:1em;">.nav background-color: rgba(20,43,128,0) to var(--royal-blue) on scroll. will-change: background. IX2 scroll trigger.</div>
+    <div style="background:linear-gradient(to right,rgba(20,43,128,0) 0%,rgba(20,43,128,1) 100%);height:3em;border-radius:.25em;display:flex;align-items:center;padding:0 1em;"><div class="akrivos-logo" style="font-size:.65em;">AKRIVOS REAL ESTATE</div></div>
+  </div>
+
+  <div class="ds-motion-card" id="demo-5">
+    <div class="ds-label">Button Hover - icon bg and label slide</div>
+    <div class="ds-spec" style="white-space:normal;margin-bottom:1em;">.button-icon-bg: scale(0,0) to (1,1). .button-icon and .button-label-wrapper: translate(-2em) to (0). Duration 0.4s cubic-bezier(.25,.46,.45,.94)</div>
+    <a class="button ds-button-hover-demo w-inline-block" href="#" onclick="return false;">
+      <div class="button-icon-wrapper"><div class="button-icon-bg"></div><img alt="" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div>
+      <div class="button-label-wrapper"><div class="button-label white">Hover me</div><div class="button-line"></div></div>
+    </a>
+  </div>
+
+  <div class="ds-motion-card" id="demo-6">
+    <div class="ds-label">Nav Link - underline scaleX expand on hover</div>
+    <div class="ds-spec" style="white-space:normal;margin-bottom:1em;">.line.nav-link: transform-origin:0% - scaleX(0) to scaleX(1) on hover - 0.3s ease</div>
+    <div style="display:flex;gap:2em;background:white;padding:1em .5em;border-radius:.25em;">
+      <a class="ds-nav-link-hover" href="#" onclick="return false;" style="text-decoration:none;"><div style="color:var(--midnight-blue);font-family:Generalsans,sans-serif;font-size:.9em;text-transform:uppercase;font-weight:500;">Home</div><div class="line nav-link" style="background:var(--midnight-blue);"></div></a>
+      <a class="ds-nav-link-hover" href="#" onclick="return false;" style="text-decoration:none;"><div style="color:var(--midnight-blue);font-family:Generalsans,sans-serif;font-size:.9em;text-transform:uppercase;font-weight:500;">Services</div><div class="line nav-link" style="background:var(--midnight-blue);"></div></a>
+      <a class="ds-nav-link-hover" href="#" onclick="return false;" style="text-decoration:none;"><div style="color:var(--midnight-blue);font-family:Generalsans,sans-serif;font-size:.9em;text-transform:uppercase;font-weight:500;">About</div><div class="line nav-link" style="background:var(--midnight-blue);"></div></a>
+    </div>
+  </div>
+
+  <div class="ds-motion-card" id="demo-7">
+    <div class="ds-label">Logo Hover - opacity 1 to 0.6</div>
+    <div class="ds-spec" style="white-space:normal;margin-bottom:1em;">.nav-logo-wrapper: transition opacity .3s - hover: opacity .6</div>
+    <a class="nav-logo-wrapper w-inline-block ds-demo-nav-logo" href="#" onclick="return false;" style="display:inline-block;text-decoration:none;"><div class="akrivos-logo">AKRIVOS REAL ESTATE</div></a>
+  </div>
+
+  <div class="ds-motion-card" id="demo-8">
+    <div class="ds-label">Nav Open - bg scaleX(0 to 1)</div>
+    <div class="ds-spec" style="white-space:normal;margin-bottom:1em;">.nav-opened-bg: scale3d(0,1,1) to (1,1,1) on burger click. transform-style:preserve-3d ~0.6s</div>
+    <div style="position:relative;height:5em;overflow:hidden;border-radius:.25em;background:#142b80;"><div class="nav-opened-bg anim-expand-x" style="background:var(--white);position:absolute;inset:0%;"></div><div style="position:relative;padding:1em;color:var(--midnight-blue);font-family:Generalsans,sans-serif;font-size:.85em;font-weight:500;">Menu overlay expands</div></div>
+    <button class="ds-replay-btn" onclick="replayDemo('demo-8')">Replay</button>
+  </div>
+
+  <div class="ds-motion-card" id="demo-9">
+    <div class="ds-label">Sticky Scroll - Property Stack</div>
+    <div class="ds-spec" style="white-space:normal;margin-bottom:1em;">.property-item: height 275vh. .property-item-wrapper: position sticky - top:0. Creates a parallax stack of full-viewport property cards on scroll.</div>
+    <div style="border:1px dashed #ffffff29;border-radius:.25em;padding:1em;font-family:Generalsans,sans-serif;font-size:.85em;color:#fff9;">position:sticky - top:0<br/>height:275vh per item<br/>Each card pins for 175vh of scroll</div>
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.ds-motion-card').forEach(function(c){c.classList.add('ds-demo-play');});
+  function replayDemo(id){var c=document.getElementById(id);c.classList.remove('ds-demo-play');void c.offsetWidth;c.classList.add('ds-demo-play');}
+</script>
+</div></section>
+
+<!-- 6: ICONS -->
+<section id="s6" class="ds-section">
+<div class="default-wrapper">
+<div class="ds-section-label">06 - Icons</div>
+<div class="ds-spec" style="margin-bottom:3em;white-space:normal;">All icons are inline SVG image files referenced as img elements. No icon font. White icons for dark surfaces, Midnight Blue icons for light surfaces. Sizes: .button-icon (1.5em), .slider-icon (1.5vw), .nav-social-icon-img, .slide-icon (1.5em).</div>
+
+<div class="ds-label" style="margin-bottom:1.5em;">White Icons (on dark surface)</div>
+<div class="ds-icon-grid" style="margin-bottom:4em;">
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Right" class="button-icon" src="assets/72d56544ffbc11e8_63dbc849e33ce368d3769016_arrow.svg"/></div><div class="ds-spec">Arrow Right</div><div class="ds-spec">.button-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Diag" class="button-icon" src="assets/4d585ce781cee487_63dbc849e33ce38d5e76901e_arrow.svg"/></div><div class="ds-spec">Arrow Diagonal</div><div class="ds-spec">.button-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Chevron Left" class="slider-icon" src="assets/daab4ed81197cf41_63dbc849e33ce3bd9376901c_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div><div class="ds-spec">Chevron Left</div><div class="ds-spec">.slider-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Chevron Right" class="slider-icon" src="assets/23c449768d01c96e_63dbc849e33ce35d0276901b_chevr.svg" style="min-width:1.5em;min-height:1.5em;"/></div><div class="ds-spec">Chevron Right</div><div class="ds-spec">.slider-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Close" class="button-icon" src="assets/e9a24a698ba51215_63dc391fd0a3f839367863a8_close.svg"/></div><div class="ds-spec">Close / X</div><div class="ds-spec">.button-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Quote" class="slide-icon" src="assets/7d4e7a836dd1184b_63e52e2b7692a415cf1e858b_63dbc.svg"/></div><div class="ds-spec">Quote Mark</div><div class="ds-spec">.slide-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Eye" class="button-icon eye" src="assets/f10d262a11695e95_63e539d058ea4f1e8b7c5978_63dbc.svg"/></div><div class="ds-spec">Eye (view)</div><div class="ds-spec">.button-icon.eye</div></div>
+</div>
+
+<div class="ds-label" style="margin-bottom:1.5em;">Blue Icons (on light surface)</div>
+<div class="ds-icon-grid" style="background:#fff;padding:2em;border-radius:.25em;margin-bottom:4em;">
+  <div class="ds-icon-item"><div style="background:#142b801a;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Right Blue" class="button-icon" src="assets/a9217b0a6e0cafc3_63e52e8ac1ae33e7bd42654c_63dbc.svg"/></div><div class="ds-spec" style="color:var(--midnight-blue);">Arrow Right Blue</div><div class="ds-spec" style="color:var(--midnight-blue);">.button-icon</div></div>
+  <div class="ds-icon-item"><div style="background:#142b801a;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Arrow Diag Blue" class="button-icon" src="assets/c7b329f30c3efca5_63e52ed4aaca246bd5b34016_63dbc.svg"/></div><div class="ds-spec" style="color:var(--midnight-blue);">Arrow Diagonal Blue</div><div class="ds-spec" style="color:var(--midnight-blue);">.button-icon</div></div>
+</div>
+
+<div class="ds-label" style="margin-bottom:1.5em;">Social Icons</div>
+<div class="ds-icon-grid" style="margin-bottom:3em;">
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Facebook white" class="nav-social-icon-img" src="assets/6d045498ebb22030_63dbdddb18319d762c643c5a_faceb.svg"/></div><div class="ds-spec">Facebook (white)</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="LinkedIn white" class="nav-social-icon-img" src="assets/c4711bf1ee2931a9_63dbdde59322912fb611ecd7_linke.svg"/></div><div class="ds-spec">LinkedIn (white)</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Email white" class="nav-social-icon-img" src="assets/25be3b5ba1e24892_63de89b803e95f6954def6ea_email.svg"/></div><div class="ds-spec">Email (white)</div></div>
+  <div class="ds-icon-item"><div style="background:#ffffff14;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="YouTube" class="nav-social-icon-img" src="assets/2680404289914f0e_64b0403d57bb31b53b93fcb7_youtu.svg"/></div><div class="ds-spec">YouTube</div></div>
+  <div class="ds-icon-item"><div style="background:#fff;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Facebook blue" class="nav-social-icon-img" src="assets/22e8efed359475a0_63e52faf5a6f4df4f4982e49_63dbf.svg"/></div><div class="ds-spec">Facebook (blue)</div></div>
+  <div class="ds-icon-item"><div style="background:#fff;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="LinkedIn blue" class="nav-social-icon-img" src="assets/edd9bc07175919d1_63e52fb64f5f14261ab2cfe3_63dbf.svg"/></div><div class="ds-spec">LinkedIn (blue)</div></div>
+  <div class="ds-icon-item"><div style="background:#fff;padding:1em;border-radius:.5em;width:4em;height:4em;display:flex;align-items:center;justify-content:center;"><img alt="Email blue" class="nav-social-icon-img" src="assets/3a57da577733eeca_63e52fbe42a0eb517735cd68_63de8.svg"/></div><div class="ds-spec">Email (blue)</div></div>
+</div>
+
+<div style="margin-top:2em;padding:1.5em;border:1px solid #ffffff14;border-radius:.25em;">
+  <div class="ds-label" style="margin-bottom:.75em;">Brand Logos Used On-site</div>
+  <div style="display:flex;gap:3em;align-items:center;flex-wrap:wrap;">
+    <div class="ds-icon-item"><img alt="Remax" src="assets/20d72f8681597454_63dbde41d3174f4bcfb544cb_Remax.png" style="height:2.5em;object-fit:contain;"/><div class="ds-spec">Remax</div></div>
+    <div class="ds-icon-item"><img alt="McGillivray" src="assets/88576a64df1012c0_64b0263b4c70c1160b072f4e_mcgil.png" style="height:2.5em;object-fit:contain;"/><div class="ds-spec">McGillivray</div></div>
+    <div class="ds-icon-item"><img alt="Uroboro" src="assets/64448aa538af5de9_63dbd8e9706bb70016ca4fe0_Urobo.svg" style="height:2.5em;object-fit:contain;filter:brightness(0) invert(1);"/><div class="ds-spec">Uroboro</div></div>
+  </div>
+</div>
+
+</div></section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top-wrapper">
+    <a class="footer-logo-link-wrapper" href="#"><div class="akrivos-logo footer-logo">AKRIVOS REAL ESTATE</div></a>
+    <div><div class="overline-wrapper"><div class="overline-chip"></div><div class="overline-text">Design System v1.0</div></div></div>
+  </div>
+  <div class="line in-footer"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2em;">
+    <p style="margin:0;font-size:1em;opacity:.6;">Documents the exact design system of eleniakrivosrealestate.webflow.io. All class names, tokens, assets and animations are original.</p>
+    <div style="display:flex;gap:1.5em;">
+      <a href="https://www.facebook.com/profile.php?id=100088932610403" class="footer-social-link"><img alt="FB" class="footer-social-icon" src="assets/6d045498ebb22030_63dbdddb18319d762c643c5a_faceb.svg"/></a>
+      <a href="https://www.linkedin.com/in/akrivosrealestategroup/" class="footer-social-link"><img alt="LI" class="footer-social-icon" src="assets/c4711bf1ee2931a9_63dbdde59322912fb611ecd7_linke.svg"/></a>
+      <a href="mailto:eleni@remax-quebec.com" class="footer-social-link"><img alt="Email" class="footer-social-icon" src="assets/25be3b5ba1e24892_63de89b803e95f6954def6ea_email.svg"/></a>
+    </div>
+  </div>
+</footer>
+
+</div>
+<script src="assets/f7f6a5894f1d19dd_jquery-3.5.1.min.dc5e7f18c8.js"></script>
+<script src="assets/af6b543d8443482a_eleniakrivosrealestate.4d07179.js"></script>
+</body>
+</html>

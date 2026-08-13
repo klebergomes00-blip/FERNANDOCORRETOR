@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Akrivos Real Estate - Cinematic Experience</title>
+
+    <!-- Load Design System CSS -->
+    <link href="assets/965cac1a6ff18ae4_eleniakrivosrealestate.8c6ff64.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        :root {
+            --royal-blue: #142b80;
+            --midnight-blue: #123524;
+            --white: #ffffff;
+            --white-60: rgba(255, 255, 255, 0.6);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--midnight-blue);
+            color: var(--white);
+            font-family: Generalsans, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior: none;
+        }
+
+        /* 
+         * SCROLL CONTAINER
+         * 300vh para permitir um scroll longo que controlará a duração do vídeo
+         */
+        #hero-scroll-container {
+            position: relative;
+            width: 100%;
+            height: 350vh;
+        }
+
+        /* 
+         * STICKY VIEWPORT
+         * Prende o canvas e a UI na tela enquanto o usuário rola pelos 350vh
+         */
+        #hero-sticky {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* CONTAINER DA SEQUÊNCIA DE IMAGENS */
+        #video-container {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background-color: #000;
+            /* Fundo escuro enquanto as imagens carregam */
+        }
+
+        #hero-canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* CSS mágico que faz o Canvas se comportar como um vídeo/imagem de fundo */
+            transform: scale(1.05);
+            /* Escala inicial para permitir um leve parallax/zoom-out */
+            will-change: transform;
+        }
+
+        /* OVERLAY SUTIL */
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(18, 53, 36, 0.1) 0%, rgba(18, 53, 36, 0.5) 100%),
+                linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.6) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* HEADER MINIMALISTA */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 3em 5em;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .header-logo,
+        .header-menu-item {
+            font-family: Generalsans, sans-serif;
+            font-size: 0.75em;
+            font-weight: 500;
+            letter-spacing: -0.02vw;
+            text-transform: uppercase;
+            color: var(--white);
+            cursor: pointer;
+            opacity: 0;
+            /* Animado via GSAP */
+            transition: opacity 0.3s ease;
+        }
+
+        .header-logo:hover,
+        .header-menu-item:hover {
+            opacity: 0.6 !important;
+        }
+
+        .header-menu {
+            display: flex;
+            gap: 3em;
+        }
+
+        /* LETTERING PRINCIPAL */
+        .lettering-container {
+            position: absolute;
+            top: 50%;
+            left: 5em;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: calc(100% - 10em);
+        }
+
+        .main-lettering {
+            font-family: Oranienbaum, serif;
+            font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            margin: 0;
+            color: var(--white);
+        }
+
+        /* INFORMAÇÕES DO CORRETOR */
+        .realtor-info {
+            position: absolute;
+            right: 5em;
+            bottom: 25vh;
+            z-index: 6;
+            max-width: 320px;
+            opacity: 0;
+            /* Animado via GSAP */
+            display: flex;
+            flex-direction: column;
+            gap: 0.5em;
+        }
+
+        .realtor-name {
+            font-family: Generalsans, sans-serif;
+            font-size: 1em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .realtor-creci {
+            font-family: Generalsans, sans-serif;
+            font-size: 0.75em;
+            color: var(--white-60);
+            margin-bottom: 1em;
+        }
+
+        .realtor-quote {
+            font-family: Oranienbaum, serif;
+            font-size: 1.5em;
+            line-height: 1.3;
+            color: var(--white);
+        }
+
+        /* CTA EDITORIAL */
+        .cta-container {
+            position: absolute;
+            bottom: 4em;
+            left: 5em;
+            z-index: 10;
+            opacity: 0;
+            /* Animado via GSAP */
+        }
+
+        .cta-link {
+            display: flex;
+            align-items: center;
+            gap: 1.5em;
+            text-decoration: none;
+            color: var(--white);
+            font-family: Generalsans, sans-serif;
+            font-size: 0.75em;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .cta-line-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .cta-line {
+            width: 40px;
+            height: 1px;
+            background-color: var(--white);
+            transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .cta-arrow {
+            margin-left: -5px;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .cta-link:hover .cta-line {
+            width: 70px;
+        }
+
+        .cta-link:hover .cta-arrow {
+            transform: translateX(10px);
+        }
+
+        /* SCROLL INDICATOR */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3em;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75em;
+            font-family: Generalsans, sans-serif;
+            font-size: 0.65em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--white-60);
+            opacity: 0;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 30px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 100%);
+            animation: scroll-pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes scroll-pulse {
+            0% {
+                transform: scaleY(0);
+                transform-origin: top;
+            }
+
+            50% {
+                transform: scaleY(1);
+                transform-origin: top;
+            }
+
+            50.1% {
+                transform: scaleY(1);
+                transform-origin: bottom;
+            }
+
+            100% {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+        }
+
+        /* LOADER CORTINA */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background-color: var(--midnight-blue);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .loader-text {
+            font-family: Oranienbaum, serif;
+            font-size: 2em;
+            color: var(--white);
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        .loader-instructions {
+            position: absolute;
+            bottom: 2em;
+            font-family: Generalsans, sans-serif;
+            font-size: 0.75em;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.4;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 1024px) {
+            header {
+                padding: 2.5em 3em;
+            }
+
+            .lettering-container {
+                left: 3em;
+                width: calc(100% - 6em);
+            }
+
+            .realtor-info {
+                right: 3em;
+                bottom: 20vh;
+                max-width: 280px;
+            }
+
+            .cta-container {
+                left: 3em;
+                bottom: 3em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 2em 1.5em;
+            }
+
+            .header-menu-item:not(.mobile-visible) {
+                display: none;
+            }
+
+            .lettering-container {
+                left: 1.5em;
+                width: calc(100% - 3em);
+                top: 25%;
+                transform: none;
+            }
+
+            .main-lettering {
+                font-size: clamp(3rem, 13vw, 5rem);
+            }
+
+            .realtor-info {
+                right: auto;
+                left: 1.5em;
+                bottom: 20vh;
+                max-width: 85%;
+            }
+
+            .cta-container {
+                left: 1.5em;
+                bottom: 2.5em;
+            }
+
+            #hero-scroll-container {
+                height: 400vh;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-line {
+                animation: none;
+                height: 15px;
+                background: rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        /* ========================================== */
+        /* SEÇÃO CURADORIA                            */
+        /* ========================================== */
+        .section-curadoria {
+            background-color: #ffffff;
+            color: var(--midnight-blue);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8em 5em;
+            position: relative;
+            z-index: 10;
+        }
+
+        .curadoria-container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .curadoria-overline {
+            display: flex;
+            align-items: center;
+            gap: 1.5em;
+            margin-bottom: 6em;
+            overflow: hidden;
+        }
+        
+        .curadoria-line {
+            height: 1px;
+            background-color: rgba(18, 53, 36, 0.2);
+            flex: 1;
+            transform-origin: left;
+        }
+
+        .curadoria-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6em;
+            align-items: end;
+        }
+
+        .curadoria-headline {
+            font-family: Oranienbaum, serif;
+            font-size: clamp(2rem, 4.5vw, 5.5rem);
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .curadoria-line-wrap {
+            display: block;
+            overflow: hidden; 
+            padding-bottom: 0.1em;
+        }
+
+        .curadoria-headline-wrap {
+            /* max-width removido para não quebrar o layout das spans */
+        }
+        
+        .curadoria-line-inner {
+            display: block;
+        }
+
+        .italic-accent {
+            font-style: italic;
+            padding-left: 0.5em; 
+            opacity: 0.8;
+        }
+
+        .curadoria-text-wrap {
+            padding-bottom: 1em; 
+            max-width: 36ch;
+            margin-left: auto;
+        }
+
+        .curadoria-text {
+            font-family: Generalsans, sans-serif;
+            font-size: 1.15em;
+            line-height: 1.4;
+            color: var(--midnight-blue);
+            margin: 0;
+        }
+
+        .mt-spacing {
+            margin-top: 1em;
+        }
+
+        /* Mobile */
+        @media screen and (max-width: 768px) {
+            .section-curadoria {
+                padding: 6em 1.5em;
+                min-height: auto;
+            }
+            .curadoria-overline {
+                margin-bottom: 4em;
+            }
+            .curadoria-grid {
+                grid-template-columns: 1fr;
+                gap: 3em;
+            }
+            .italic-accent {
+                padding-left: 0.25em;
+            }
+            .curadoria-text {
+                font-size: 1.25em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOADER INICIAL -->
+    <div id="loader">
+        <div class="loader-text">X&amp;S</div>
+        <!-- Instruções apenas durante dev/setup -->
+        <div class="loader-instructions" id="setup-msg"></div>
+    </div>
+
+    <!-- ESTRUTURA DE SCROLL LONG DO HERO -->
+    <main id="hero-scroll-container">
+
+        <!-- ELEMENTOS PRESOS NA VIEWPORT (STICKY) -->
+        <div id="hero-sticky">
+
+            <!-- CANVAS PROTAGONISTA (Substitui o Video) -->
+            <div id="video-container">
+                <canvas id="hero-canvas"></canvas>
+                <div class="video-overlay"></div>
+            </div>
+
+            <!-- HEADER -->
+            <header>
+                <div class="header-logo">Xavier & Silva Imobiliaria.</div>
+                <div class="header-menu">
+                    <div class="header-menu-item">Imóveis</div>
+                    <div class="header-menu-item mobile-visible">PT</div>
+                    <div class="header-menu-item mobile-visible">☰</div>
+                </div>
+            </header>
+
+            <!-- LETTERING -->
+            <div class="lettering-container">
+                <h1 class="main-lettering">O Endereço<br>certo muda<br>tudo.</h1>
+            </div>
+
+            <!-- INFORMAÇÕES EDITORIAIS DO CORRETOR -->
+            <div class="realtor-info">
+                <div class="realtor-name">Fernando Junior Consultor Imobiliário</div>
+                <div class="realtor-creci">Broker / Creci 82910</div>
+                <div class="realtor-quote">"Encontre propriedades que unem localização, valor e potencial."</div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-container">
+                <a class="cta-link" href="#imoveis">
+                    <span>Descubra Propriedades</span>
+                    <div class="cta-line-wrapper">
+                        <div class="cta-line"></div>
+                        <svg class="cta-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </a>
+            </div>
+
+            <!-- INDICADOR DE SCROLL -->
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <div class="scroll-line"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 02. CURADORIA (SEGUNDA DOBRA)              -->
+    <!-- ========================================== -->
+    <section id="curadoria" class="section-curadoria">
+        <div class="curadoria-container">
+            <!-- Identificador -->
+            <div class="curadoria-overline">
+                <span class="overline-text" style="font-family: Generalsans, sans-serif; font-size: 0.75em; font-weight: 500; text-transform: uppercase;">02 &mdash; CURADORIA</span>
+                <div class="curadoria-line"></div>
+            </div>
+
+            <!-- Grid de conteúdo -->
+            <div class="curadoria-grid">
+                <!-- Headline -->
+                <div class="curadoria-headline-wrap">
+                    <h2 class="curadoria-headline">
+                        <span class="curadoria-line-wrap"><span class="curadoria-line-inner">ALGUNS LUGARES</span></span>
+                        <span class="curadoria-line-wrap"><span class="curadoria-line-inner">SÃO ENCONTRADOS.</span></span>
+                        <span class="curadoria-line-wrap"><span class="curadoria-line-inner italic-accent">OUTROS,</span></span>
+                        <span class="curadoria-line-wrap"><span class="curadoria-line-inner">SÃO ESCOLHIDOS.</span></span>
+                    </h2>
+                </div>
+
+                <!-- Texto Complementar -->
+                <div class="curadoria-text-wrap">
+                    <p class="curadoria-text">
+                        Uma seleção criteriosa de propriedades para quem valoriza arquitetura, localização, exclusividade e patrimônio.
+                    </p>
+                    <p class="curadoria-text mt-spacing">
+                        Cada imóvel apresentado é escolhido para representar mais do que uma oportunidade — representa uma possibilidade.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BIBLIOTECAS VIA CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // ==========================================
+        // 1. CONFIGURAÇÃO SMOOTH SCROLLING (LENIS)
+        // ==========================================
+        const lenis = new Lenis({
+            lerp: 0.07,
+            smoothWheel: true,
+            orientation: 'vertical',
+        });
+
+        lenis.on('scroll', ScrollTrigger.update);
+
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // ==========================================
+        // 2. SELEÇÃO DE ELEMENTOS E PREPARAÇÃO
+        // ==========================================
+        const loader = document.getElementById('loader');
+        const canvas = document.getElementById('hero-canvas');
+        const context = canvas.getContext('2d');
+
+        const splitLettering = new SplitType('.main-lettering', { 
+            types: 'lines, chars',
+            lineClass: 'split-line',
+            charClass: 'split-char'
+        });
+        gsap.set(splitLettering.chars, { opacity: 0, y: 50 });
+
+        let isInitialized = false;
+
+        // ==========================================
+        // 3. SETUP DA SEQUÊNCIA DE IMAGENS (CANVAS)
+        // ==========================================
+        /*
+          INSTRUÇÕES DE EXPORTAÇÃO PARA O USUÁRIO:
+          1. Abra seu vídeo no Premiere/After Effects/Media Encoder.
+          2. Exporte como "JPEG Sequence".
+          3. Crie uma pasta `frames` dentro da sua pasta `midea` atual.
+          4. Certifique-se de que o nome fique como: frame_0001.jpg, frame_0002.jpg ...
+          5. Ajuste o frameCount abaixo para a quantidade exata de imagens exportadas.
+        */
+
+        const frameCount = 50; // Altere isso para o número total de frames que você exportou
+        const currentFrame = index => (
+            `midea/frames/frame-001 (${index + 1}).jpg` // Padrão baseado nas imagens que você gerou
+        );
+
+        const images = [];
+        const frames = { frame: 0 };
+
+        // Define a resolução real da sua imagem. (Ex: Full HD)
+        // O CSS "object-fit: cover" cuidará para redimensionar corretamente sem distorcer.
+        canvas.width = 1920;
+        canvas.height = 1080;
+
+        let loadedImages = 0;
+
+        for (let i = 0; i < frameCount; i++) {
+            const img = new Image();
+            img.src = currentFrame(i);
+
+            img.onload = () => {
+                loadedImages++;
+                // Quando a primeira imagem carregar, já desenha ela na tela.
+                if (i === 0) renderFrame();
+
+                // Libera a página quando carregar uma boa quantidade de imagens (ex: 20%)
+                // Isso evita que o usuário espere 150 imagens antes de ver o site
+                if (loadedImages === Math.floor(frameCount * 0.2)) {
+                    initCinematicExperience();
+                }
+            };
+
+            img.onerror = () => {
+                loadedImages++;
+                // Proteção: Se a imagem não for encontrada, tentamos prosseguir de qualquer forma
+                if (loadedImages === Math.floor(frameCount * 0.2)) {
+                    initCinematicExperience();
+                }
+            };
+            images.push(img);
+        }
+
+        // Função responsável por desenhar a imagem atual no Canvas
+        function renderFrame() {
+            if (images[frames.frame] && images[frames.frame].complete && images[frames.frame].naturalWidth !== 0) {
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(images[frames.frame], 0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // ==========================================
+        // 4. INICIALIZAÇÃO DA NARRATIVA & SCROLL
+        // ==========================================
+        function initCinematicExperience() {
+            if (isInitialized) return;
+            isInitialized = true;
+
+            const tlIntro = gsap.timeline();
+
+            // Esconde loader
+            tlIntro.to(loader, {
+                opacity: 0,
+                duration: 1.2,
+                ease: 'power2.inOut',
+                onComplete: () => loader.style.display = 'none'
+            });
+
+            // Aparece elementos do header
+            tlIntro.to('.header-logo, .header-menu-item', {
+                opacity: 1,
+                duration: 1,
+                stagger: 0.1,
+                ease: 'power2.out'
+            }, "-=0.5");
+
+            // Aparece o lettering
+            tlIntro.to(splitLettering.chars, {
+                y: 0,
+                opacity: 1,
+                duration: 1.2,
+                stagger: 0.015,
+                ease: 'power4.out'
+            }, "-=0.8");
+
+            // Aparece CTA e Realtor Info
+            tlIntro.to('.cta-container, .realtor-info', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: 'power2.out'
+            }, "-=0.6");
+
+            gsap.fromTo('.cta-container, .realtor-info',
+                { y: 20 },
+                { y: 0, duration: 1, ease: 'power2.out', stagger: 0.2, delay: 1.2 }
+            );
+
+            // Indicador de Scroll
+            tlIntro.to('.scroll-indicator', {
+                opacity: 1,
+                duration: 1,
+                ease: 'power2.out'
+            }, "-=0.4");
+
+
+            // ATO 2 - O SCROLL ANIMA O CANVAS
+            const tlScroll = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#hero-scroll-container",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 0.5, // Suaviza discretamente o frame do Canvas
+                }
+            });
+
+            // SCROLL -> FRAME DO CANVAS
+            tlScroll.to(frames, {
+                frame: frameCount - 1,
+                snap: "frame", // Garante que será um número inteiro para puxar no array
+                ease: "none",
+                duration: 1, // Duração controlada pelo scrollTrigger
+                onUpdate: renderFrame
+            }, 0);
+
+            // Desaparece indicador de scroll
+            tlScroll.to('.scroll-indicator', {
+                opacity: 0,
+                y: 20,
+                duration: 0.1
+            }, 0);
+
+            // Escala sutil do Canvas (parallax)
+            tlScroll.to(canvas, {
+                scale: 1,
+                ease: "none",
+                duration: 1
+            }, 0);
+
+            // Lettering: sobe ligeiramente e desaparece gradualmente na segunda metade do scroll
+            tlScroll.to('.lettering-container', {
+                y: -100,
+                opacity: 0,
+                ease: "power2.inOut",
+                duration: 0.7
+            }, 0.2);
+
+            // Realtor info: parallax com velocidade diferente
+            tlScroll.to('.realtor-info', {
+                y: -80,
+                ease: "none",
+                duration: 1
+            }, 0);
+
+            // CTA ganha destaque no ATO 3, movendo levemente
+            tlScroll.to('.cta-container', {
+                y: -20,
+                ease: "none",
+                duration: 1
+            }, 0);
+        }
+
+        // Fallback de Segurança: Inicia a animação de qualquer forma após 4 segundos.
+        // Se as imagens não existirem ou demorarem muito, a página não fica presa no loader.
+        setTimeout(() => {
+            if (!isInitialized) {
+                document.getElementById('setup-msg').innerText = "Imagens não localizadas. Exibindo página em modo fallback...";
+                setTimeout(initCinematicExperience, 1000);
+            }
+        }, 4000);
+
+        // ==========================================
+        // 5. ANIMAÇÕES DA SEGUNDA DOBRA (CURADORIA)
+        // ==========================================
+        const curadoriaTl = gsap.timeline({
+            scrollTrigger: {
+                trigger: '#curadoria',
+                start: 'top 85%',
+                end: 'bottom 15%',
+                scrub: true
+            }
+        });
+
+        // Fade in ao entrar
+        curadoriaTl.fromTo('.curadoria-container', 
+            { opacity: 0, y: 50 }, 
+            { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }
+        )
+        // Pequena pausa (fica visível enquanto rola o centro da tela)
+        .to({}, {duration: 1})
+        // Fade out ao sair
+        .to('.curadoria-container', 
+            { opacity: 0, y: -50, duration: 1, ease: 'power2.in' }
+        );
+
+    </script>
+</body>
+
+</html>
